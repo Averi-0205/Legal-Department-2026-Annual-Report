@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>茜卡租赁情况时间轴</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #ffffff;
+    color: #000000;
+    padding: 30px 20px;
+    min-height: 100vh;
+}
+.container { max-width: 900px; margin: 0 auto; }
+
+.page-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #000000;
+}
+.page-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #333333;
+    margin-bottom: 30px;
+}
+
+/* 导航标签 */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+.tab-btn {
+    padding: 10px 24px;
+    border: 1px solid #999999;
+    background: #fff;
+    color: #000000;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+.tab-btn:hover { background: #f0f0f0; }
+.tab-btn.active {
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
+}
+
+.timeline-section { display: none; }
+.timeline-section.active { display: block; }
+
+/* 看板头部 */
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000000;
+}
+.section-subtitle {
+    font-size: 12px;
+    color: #333333;
+    margin-bottom: 20px;
+}
+.download-btn {
+    padding: 8px 20px;
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.download-btn:hover { background: #333333; }
+.download-btn:disabled { background: #888888; cursor: not-allowed; }
+
+.stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.stat-card {
+    background: #f5f5f5;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 100px;
+}
+.stat-card .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+}
+.stat-card .stat-label {
+    font-size: 11px;
+    color: #333333;
+    margin-top: 2px;
+}
+
+/* ========== 纵向时间轴 ========== */
+.vertical-timeline {
+    position: relative;
+    padding: 10px 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.vertical-timeline::before {
+    content: '';
+    position: absolute;
+    left: 120px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #aaaaaa;
+}
+
+.vt-year {
+    display: flex;
+    align-items: center;
+    margin: 20px 0 10px 0;
+}
+.vt-year-label {
+    width: 120px;
+    text-align: right;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000000;
+    padding-right: 30px;
+}
+.vt-year-line {
+    flex: 1;
+    height: 1px;
+    background: #aaaaaa;
+    margin-left: 20px;
+}
+
+.vt-item {
+    display: flex;
+    margin-bottom: 16px;
+    position: relative;
+}
+.vt-date {
+    width: 120px;
+    text-align: right;
+    padding-right: 30px;
+    font-size: 12px;
+    color: #333333;
+    font-weight: 500;
+    padding-top: 4px;
+    flex-shrink: 0;
+}
+.vt-dot {
+    position: absolute;
+    left: 114px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #888888;
+    z-index: 2;
+}
+.vt-dot.important { border-color: #000000; background: #000000; }
+.vt-dot.warning { border-color: #cc0000; background: #cc0000; }
+.vt-dot.c117 { border-color: #7b2cbf; }
+.vt-dot.c222 { border-color: #2980b9; }
+.vt-dot.public { border-color: #27ae60; }
+.vt-dot.c117.warning { border-color: #c0392b; background: #c0392b; }
+.vt-dot.c222.warning { border-color: #2980b9; background: #2980b9; }
+
+.vt-content {
+    flex: 1;
+    margin-left: 40px;
+    background: #f8f8f8;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+.vt-room-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-bottom: 4px;
+}
+.vt-room-tag.c117 { background: #f3e5f5; color: #7b2cbf; }
+.vt-room-tag.c222 { background: #e8f4fd; color: #2980b9; }
+.vt-room-tag.public { background: #eafaf1; color: #27ae60; }
+.vt-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 4px;
+}
+.vt-title.warning { color: #cc0000; }
+.vt-desc {
+    font-size: 12px;
+    color: #222222;
+    line-height: 1.5;
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #000000;
+}
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid;
+}
+.legend-dot.c117 { border-color: #7b2cbf; }
+.legend-dot.c222 { border-color: #2980b9; }
+.legend-dot.public { border-color: #27ae60; }
+
+/* Print-friendly */
+@media print {
+    .tabs, .download-btn { display: none !important; }
+    .timeline-section { display: block !important; page-break-after: always; }
+    body { padding: 20px; }
+}
+/* ========== 总时间轴增强样式 ========== */
+#all .vt-content {
+    border-left-width: 5px;
+    border-left-style: solid;
+}
+#all .vt-content.c117-border { border-left-color: #7b2cbf; }
+#all .vt-content.c222-border { border-left-color: #2980b9; }
+#all .vt-content.public-border { border-left-color: #27ae60; }
+
+#all .vt-date {
+    position: relative;
+    padding-right: 36px;
+}
+#all .vt-date .date-color-bar {
+    position: absolute;
+    right: 10px;
+    top: 4px;
+    width: 6px;
+    height: 18px;
+    border-radius: 3px;
+}
+#all .vt-date .date-color-bar.c117 { background: #7b2cbf; }
+#all .vt-date .date-color-bar.c222 { background: #2980b9; }
+#all .vt-date .date-color-bar.public { background: #27ae60; }
+
+#all .vt-content {
+    transition: box-shadow 0.2s ease;
+}
+#all .vt-content:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+#all .vt-year-label {
+    font-size: 18px;
+    white-space: nowrap;
+}
+#all .vt-year-line {
+    height: 2px;
+    background: #000000;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="page-title">茜卡租赁情况时间轴</div>
+<div class="page-subtitle">上海开弈投资管理有限公司 · 租赁事件全景梳理</div>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="showTab('c117')">C117（128㎡）</button>
+    <button class="tab-btn" onclick="showTab('c222')">C222-C223（137.2㎡）</button>
+    <button class="tab-btn" onclick="showTab('public')">二层公共区域（423.5㎡）</button>
+    <button class="tab-btn" onclick="showTab('all')">总时间轴</button>
+</div>
+
+<!-- ========== C117 纵向看板 ========== -->
+<div id="c117" class="timeline-section active">
+    <div class="board-header">
+        <div>
+            <div class="section-title">C117 房间时间轴</div>
+            <div class="section-subtitle">128㎡ | 王辉 | 2021/11/1 - 2024/1/31 | 租金4.28元/天/㎡ | 物业费15元/月/㎡</div>
+        </div>
+        <button class="download-btn" onclick="downloadBoard('c117')">
+            <span class="icon">⬇</span> 下载图片
+        </button>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">关键节点</div></div>
+        <div class="stat-card"><div class="stat-value">6个月</div><div class="stat-label">合同免租期</div></div>
+        <div class="stat-card"><div class="stat-value">3个月</div><div class="stat-label">疫情免租期</div></div>
+        <div class="stat-card"><div class="stat-value">~26个月</div><div class="stat-label">实际租期</div></div>
+    </div>
+    <div class="vertical-timeline" id="c117-timeline">
+        <div class="vt-item">
+            <div class="vt-date">2021-11-01</div>
+            <div class="vt-dot important"></div>
+            <div class="vt-content">
+                <div class="vt-title">租赁合同签订</div>
+                <div class="vt-desc">C117房间（128㎡）租赁合同生效，租期2021/11/1-2036/11/30，租金4.28元/天/㎡，物业费15元/月/㎡</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2021-11-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同免租期开始</div>
+                <div class="vt-desc">6个月合同免租期开始，仅免房租，不免水电/物业费。月物业费1920元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-04-30</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同免租期结束</div>
+                <div class="vt-desc">6个月合同免租期届满，累计免租金额：99,980.82元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-05-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">疫情免租期开始</div>
+                <div class="vt-desc">3个月疫情免租期开始（2022/5/1-2022/7/31），仅免房租，不免水电/物业费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-07-31</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">疫情免租期结束</div>
+                <div class="vt-desc">疫情免租期届满，累计免租金额：49,990.41元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-08-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">正常收取租金</div>
+                <div class="vt-desc">开始正常收取租金+物业费。月租金16,663.47元/月，物业费1,920元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2023-11-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">租金递增</div>
+                <div class="vt-desc">租金按合同约定递增12%。月租金调整为18,649.07元/月，物业费2,016元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2024-01-31</div>
+            <div class="vt-dot important"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同解除</div>
+                <div class="vt-desc">双方协商提前解除合同，C117房间退租</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== C222-C223 纵向看板 ========== -->
+<div id="c222" class="timeline-section">
+    <div class="board-header">
+        <div>
+            <div class="section-title">C222-C223 房间时间轴</div>
+            <div class="section-subtitle">137.2㎡ | 上海茜卡实业有限公司 | 2022/1/1 - 2026/12/31 | 租金4元/天/㎡ | 物业费16元/月/㎡</div>
+        </div>
+        <button class="download-btn" onclick="downloadBoard('c222')">
+            <span class="icon">⬇</span> 下载图片
+        </button>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-card"><div class="stat-value">15</div><div class="stat-label">关键节点</div></div>
+        <div class="stat-card"><div class="stat-value">1个月</div><div class="stat-label">合同免租期</div></div>
+        <div class="stat-card"><div class="stat-value">3个月</div><div class="stat-label">疫情免租期</div></div>
+        <div class="stat-card"><div class="stat-value">5年</div><div class="stat-label">合同租期</div></div>
+    </div>
+    <div class="vertical-timeline" id="c222-timeline">
+        <div class="vt-item">
+            <div class="vt-date">2021-11-08</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">茜卡申请提前入住</div>
+                <div class="vt-desc">提前入住期间未收租金及物业费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-01-01</div>
+            <div class="vt-dot important"></div>
+            <div class="vt-content">
+                <div class="vt-title">租赁合同签订</div>
+                <div class="vt-desc">C222-C223房间（137.2㎡）租赁合同生效，租期2022/1/1-2026/12/31，租金4元/天/㎡，物业费16元/月/㎡</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-01-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同免租期</div>
+                <div class="vt-desc">1个月合同免租期（2022/1/1-2022/1/31），只收物业费不收租金。月物业费2,195.2元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-02-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">正常收租期开始</div>
+                <div class="vt-desc">应开始正常收取租金+物业费。月租金16,692.67元/月，物业费2,195.2元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-02-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">物业费欠缴</div>
+                <div class="vt-desc">2022年2月仅缴纳租金，未缴纳物业费（2,195.2元）</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-03-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">租金+物业费欠缴</div>
+                <div class="vt-desc">2022年3月-4月，租金和物业费均未缴纳</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-05-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">疫情免租期</div>
+                <div class="vt-desc">3个月疫情免租期（2022/5/1-2022/7/31），仅收物业费。累计免租金额：50,078.01元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-08-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">租金欠缴</div>
+                <div class="vt-desc">2022年8月-2023年4月，仅缴纳物业费，未缴纳租金</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2023-04-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">C区外立面工程开工</div>
+                <div class="vt-desc">C区外立面工程开始施工</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2023-05-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">租金减半</div>
+                <div class="vt-desc">2023年5月-9月，租金仅缴纳一半，物业费正常缴纳</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2023-07-29</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">C区外立面工程竣工</div>
+                <div class="vt-desc">C区外立面工程竣工，8月交付</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2023-10-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">租金/物业费正常缴纳</div>
+                <div class="vt-desc">2023年10月-12月，租金和物业费正常缴纳</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2024-01-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">租金递增（未执行）</div>
+                <div class="vt-desc">合同约定租金递增5%，月租金应为17,527.3元，但实际仍按16,692.67元/月支付</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2024-01-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">物业费递增</div>
+                <div class="vt-desc">物业费调整为2,304.96元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2026-01-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">租金再次递增（未执行）</div>
+                <div class="vt-desc">合同约定月租金应为18,403.67元，物业费2,420.21元，但实际仍按16,692.67元/月和2,301.96元支付</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2026-12-31</div>
+            <div class="vt-dot important"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同到期</div>
+                <div class="vt-desc">C222-C223租赁合同到期</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== 公共区域 纵向看板 ========== -->
+<div id="public" class="timeline-section">
+    <div class="board-header">
+        <div>
+            <div class="section-title">二层公共区域时间轴</div>
+            <div class="section-subtitle">423.5㎡ | 王辉 | 2021/11/1 - 2026/12/31</div>
+        </div>
+        <button class="download-btn" onclick="downloadBoard('public')">
+            <span class="icon">⬇</span> 下载图片
+        </button>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-card"><div class="stat-value">10</div><div class="stat-label">关键节点</div></div>
+        <div class="stat-card"><div class="stat-value">6个月</div><div class="stat-label">合同免租期</div></div>
+        <div class="stat-card"><div class="stat-value">3个月</div><div class="stat-label">疫情免租期</div></div>
+        <div class="stat-card"><div class="stat-value">~5年</div><div class="stat-label">合同租期</div></div>
+    </div>
+    <div class="vertical-timeline" id="public-timeline">
+        <div class="vt-item">
+            <div class="vt-date">2021-05-12</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">该区域提前交付</div>
+                <div class="vt-desc">提前交付期间未收租金及物业费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2021-11-01</div>
+            <div class="vt-dot important"></div>
+            <div class="vt-content">
+                <div class="vt-title">补充合同生效</div>
+                <div class="vt-desc">二层公共区域（423.5㎡）作为C117主合同补充合同生效</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2021-11-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同免租期</div>
+                <div class="vt-desc">默认跟随主合同6个月免租期，无收费【但是无具体的条款明确约定给予二层公共区域免租期】</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-04-30</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同免租期结束</div>
+                <div class="vt-desc">免租期届满</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-05-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">疫情免租期</div>
+                <div class="vt-desc">3个月疫情免租期（2022/5/1-2022/7/31），无收费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2022-08-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">正常收取租金</div>
+                <div class="vt-desc">按20,000元/年收取租金，折合1,666.67元/月，未约定物业费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2024-02-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">新合同生效</div>
+                <div class="vt-desc">新租赁合同生效，租期2024/2/1-2026/12/31</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2024-02-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">租金/物业费调整</div>
+                <div class="vt-desc">月租金9,324.54元/月，物业费6,352.5元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2026-02-01</div>
+            <div class="vt-dot"></div>
+            <div class="vt-content">
+                <div class="vt-title">租金递增</div>
+                <div class="vt-desc">月租金调整为9,790.77元/月，物业费6,670.13元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date">2026-02-01</div>
+            <div class="vt-dot warning"></div>
+            <div class="vt-content">
+                <div class="vt-title warning">租金和物业费递增（均未执行）</div>
+                <div class="vt-desc">合同约定月租金应调整为9,790.77元/月，物业费6,670.13元/月，但实际未按新金额执行</div>
+            </div>
+        </div>
+
+        <div class="vt-item">
+            <div class="vt-date">2026-12-31</div>
+            <div class="vt-dot important"></div>
+            <div class="vt-content">
+                <div class="vt-title">合同到期</div>
+                <div class="vt-desc">二层公共区域租赁合同到期</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== 总时间轴 纵向看板 ========== -->
+<div id="all" class="timeline-section">
+    <div class="board-header">
+        <div>
+            <div class="section-title">总时间轴（全部房间汇总 · 纵向）</div>
+            <div class="section-subtitle">三个房间全部事件按时间线合并展示 | 2021年 - 2026年</div>
+        </div>
+        <button class="download-btn" onclick="downloadBoard('all')">
+            <span class="icon">⬇</span> 下载图片
+        </button>
+    </div>
+    <div class="stats-bar">
+        <div class="stat-card"><div class="stat-value">33</div><div class="stat-label">总事件数</div></div>
+        <div class="stat-card"><div class="stat-value">5年</div><div class="stat-label">时间跨度</div></div>
+        <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">租赁房间</div></div>
+    </div>
+    <div class="legend">
+        <div class="legend-item"><div class="legend-dot c117"></div>C117（128㎡）</div>
+        <div class="legend-item"><div class="legend-dot c222"></div>C222-C223（137.2㎡）</div>
+        <div class="legend-item"><div class="legend-dot public"></div>二层公共区域（423.5㎡）</div>
+    </div>
+    <div class="vertical-timeline" id="all-timeline">
+
+        <div class="vt-year"><div class="vt-year-label">2021年</div><div class="vt-year-line"></div></div>
+
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2021-05-12</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">该区域提前交付</div>
+                <div class="vt-desc">提前交付期间未收租金及物业费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2021-11-01</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">租赁合同签订</div>
+                <div class="vt-desc">C117房间（128㎡）租赁合同生效，租期2021/11/1-2036/11/30，租金4.28元/天/㎡，物业费15元/月/㎡</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2021-11-01</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">合同免租期开始</div>
+                <div class="vt-desc">6个月合同免租期开始，仅免房租，不免水电/物业费。月物业费1920元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2021-11-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">补充合同生效</div>
+                <div class="vt-desc">二层公共区域（423.5㎡）作为C117主合同补充合同生效</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2021-11-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">合同免租期</div>
+                <div class="vt-desc">默认跟随主合同6个月免租期，无收费【但是无具体的条款明确约定给予二层公共区域免租期】</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2021-11-08</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">茜卡申请提前入住</div>
+                <div class="vt-desc">提前入住期间未收租金及物业费</div>
+            </div>
+        </div>
+
+        <div class="vt-year"><div class="vt-year-label">2022年</div><div class="vt-year-line"></div></div>
+
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-01-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">租赁合同签订</div>
+                <div class="vt-desc">C222-C223房间（137.2㎡）租赁合同生效，租期2022/1/1-2026/12/31，租金4元/天/㎡，物业费16元/月/㎡</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-01-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">合同免租期</div>
+                <div class="vt-desc">1个月合同免租期（2022/1/1-2022/1/31），只收物业费不收租金。月物业费2,195.2元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-02-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">正常收租期开始</div>
+                <div class="vt-desc">应开始正常收取租金+物业费。月租金16,692.67元/月，物业费2,195.2元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-02-01</div>
+            <div class="vt-dot c222 warning"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title warning">物业费欠缴</div>
+                <div class="vt-desc">2022年2月仅缴纳租金，未缴纳物业费（2,195.2元）</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-03-01</div>
+            <div class="vt-dot c222 warning"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title warning">租金+物业费欠缴</div>
+                <div class="vt-desc">2022年3月-4月，租金和物业费均未缴纳</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2022-04-30</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">合同免租期结束</div>
+                <div class="vt-desc">6个月合同免租期届满，累计免租金额：99,980.82元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2022-04-30</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">合同免租期结束</div>
+                <div class="vt-desc">免租期届满</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2022-05-01</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">疫情免租期开始</div>
+                <div class="vt-desc">3个月疫情免租期开始（2022/5/1-2022/7/31），仅免房租，不免水电/物业费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-05-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">疫情免租期</div>
+                <div class="vt-desc">3个月疫情免租期（2022/5/1-2022/7/31），仅收物业费。累计免租金额：50,078.01元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2022-05-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">疫情免租期</div>
+                <div class="vt-desc">3个月疫情免租期（2022/5/1-2022/7/31），无收费</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2022-07-31</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">疫情免租期结束</div>
+                <div class="vt-desc">疫情免租期届满，累计免租金额：49,990.41元</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2022-08-01</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">正常收取租金</div>
+                <div class="vt-desc">开始正常收取租金+物业费。月租金16,663.47元/月，物业费1,920元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2022-08-01</div>
+            <div class="vt-dot c222 warning"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title warning">租金欠缴</div>
+                <div class="vt-desc">2022年8月-2023年4月，仅缴纳物业费，未缴纳租金</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2022-08-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">正常收取租金</div>
+                <div class="vt-desc">按20,000元/年收取租金，折合1,666.67元/月，未约定物业费</div>
+            </div>
+        </div>
+
+        <div class="vt-year"><div class="vt-year-label">2023年</div><div class="vt-year-line"></div></div>
+
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2023-04-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">C区外立面工程开工</div>
+                <div class="vt-desc">C区外立面工程开始施工</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2023-05-01</div>
+            <div class="vt-dot c222 warning"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title warning">租金减半</div>
+                <div class="vt-desc">2023年5月-9月，租金仅缴纳一半，物业费正常缴纳</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2023-07-29</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">C区外立面工程竣工</div>
+                <div class="vt-desc">C区外立面工程竣工，8月交付</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2023-10-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">租金/物业费正常缴纳</div>
+                <div class="vt-desc">2023年10月-12月，租金和物业费正常缴纳</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2023-11-01</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">租金递增</div>
+                <div class="vt-desc">租金按合同约定递增12%。月租金调整为18,649.07元/月，物业费2,016元/月</div>
+            </div>
+        </div>
+
+        <div class="vt-year"><div class="vt-year-label">2024年</div><div class="vt-year-line"></div></div>
+
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2024-01-01</div>
+            <div class="vt-dot c222 warning"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title warning">租金递增（未执行）</div>
+                <div class="vt-desc">合同约定租金递增5%，月租金应为17,527.3元，但实际仍按16,692.67元/月支付</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2024-01-01</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">物业费递增</div>
+                <div class="vt-desc">物业费调整为2,304.96元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c117"></span>2024-01-31</div>
+            <div class="vt-dot c117"></div>
+            <div class="vt-content c117-border">
+                <div class="vt-room-tag c117">C117</div>
+                <div class="vt-title">合同解除</div>
+                <div class="vt-desc">双方协商提前解除合同，C117房间退租</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2024-02-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">新合同生效</div>
+                <div class="vt-desc">新租赁合同生效，租期2024/2/1-2026/12/31</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2024-02-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">租金/物业费调整</div>
+                <div class="vt-desc">月租金9,324.54元/月，物业费6,352.5元/月</div>
+            </div>
+        </div>
+
+        <div class="vt-year"><div class="vt-year-label">2026年</div><div class="vt-year-line"></div></div>
+
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2026-01-01</div>
+            <div class="vt-dot c222 warning"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title warning">租金再次递增（未执行）</div>
+                <div class="vt-desc">合同约定月租金应为18,403.67元，物业费2,420.21元，但实际仍按16,692.67元/月和2,301.96元支付</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2026-02-01</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">租金递增</div>
+                <div class="vt-desc">月租金调整为9,790.77元/月，物业费6,670.13元/月</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2026-02-01</div>
+            <div class="vt-dot public warning"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title warning">租金和物业费递增（均未执行）</div>
+                <div class="vt-desc">合同约定月租金应调整为9,790.77元/月，物业费6,670.13元/月，但实际未按新金额执行</div>
+            </div>
+        </div>
+
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar c222"></span>2026-12-31</div>
+            <div class="vt-dot c222"></div>
+            <div class="vt-content c222-border">
+                <div class="vt-room-tag c222">C222-C223</div>
+                <div class="vt-title">合同到期</div>
+                <div class="vt-desc">C222-C223租赁合同到期</div>
+            </div>
+        </div>
+        <div class="vt-item">
+            <div class="vt-date"><span class="date-color-bar public"></span>2026-12-31</div>
+            <div class="vt-dot public"></div>
+            <div class="vt-content public-border">
+                <div class="vt-room-tag public">公共区域</div>
+                <div class="vt-title">合同到期</div>
+                <div class="vt-desc">二层公共区域租赁合同到期</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+function showTab(tabId) {
+    document.querySelectorAll('.timeline-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+async function downloadBoard(tabId) {
+    const btn = event.currentTarget;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="icon">⏳</span> 生成中...';
+    btn.disabled = true;
+
+    try {
+        const section = document.getElementById(tabId);
+        const canvas = await html2canvas(section, {
+            backgroundColor: '#ffffff',
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            removeContainer: true
+        });
+
+        const link = document.createElement('a');
+        const names = { c117: 'C117时间轴', c222: 'C222-C223时间轴', public: '公共区域时间轴', all: '总时间轴' };
+        link.download = names[tabId] + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+    } catch (err) {
+        alert('下载失败，请重试');
+        console.error(err);
+    } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    }
+}
+</script>
+</body>
+</html>

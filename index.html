@@ -1,0 +1,4109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="法务部阶段性工作总结看板，包含法务部总看板、姜航法务主管工作看板及安子玥法务专员工作看板。">
+  <meta name="theme-color" content="#eceef8">
+  <title>法务看板 · 2026 年度工作总结</title>
+  <style>
+    :root {
+      --ink: #25283f;
+      --text: #4d526e;
+      --muted: #737892;
+      --faint: #989cb2;
+      --indigo: #6268d9;
+      --indigo-deep: #4d52be;
+      --indigo-soft: rgba(98, 104, 217, 0.13);
+      --blue: #397cc5;
+      --teal: #168d82;
+      --amber: #bf782e;
+      --rose: #b85770;
+      --green: #2d8d68;
+      --coral: #ca6649;
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.76);
+      --glass-line: rgba(255, 255, 255, 0.86);
+      --line: rgba(77, 82, 116, 0.105);
+      --shadow: 0 12px 34px rgba(79, 85, 137, 0.075);
+      --shadow-hover: 0 20px 46px rgba(79, 85, 137, 0.13);
+      --radius: 24px;
+      --sidebar: 260px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 640px at 8% 2%, rgba(255, 255, 255, 0.68), transparent 68%),
+        radial-gradient(860px 640px at 96% 94%, rgba(202, 217, 243, 0.5), transparent 68%),
+        linear-gradient(135deg, #eceef8 0%, #eceaf6 49%, #e7eef8 100%);
+      background-attachment: fixed;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    ::selection {
+      background: rgba(98, 104, 217, 0.18);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(98, 104, 217, 0.42);
+      outline-offset: 3px;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    .num {
+      font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 30;
+      width: var(--sidebar);
+      padding: 24px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(249, 249, 255, 0.6);
+      border-right: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 8px 0 30px rgba(91, 98, 148, 0.035);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 7px;
+      border-radius: 16px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: #fff;
+      background: linear-gradient(145deg, #7a80e6, #5b61ce);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 15px;
+      box-shadow: 0 8px 18px rgba(98, 104, 217, 0.28);
+    }
+
+    .brand-mark .icon {
+      width: 24px;
+      height: 24px;
+      stroke-width: 1.9;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .brand-copy small {
+      display: block;
+      margin-top: 3px;
+      color: var(--faint);
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+
+    .nav-label {
+      padding: 0 12px;
+      margin: 34px 0 10px;
+      color: var(--faint);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .side-nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    .side-nav + .nav-label {
+      margin-top: 26px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 58px;
+      padding: 10px 12px;
+      color: #686d89;
+      border: 1px solid transparent;
+      border-radius: 17px;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--indigo-deep);
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .nav-link.active {
+      color: var(--indigo-deep);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(241, 242, 255, 0.76));
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 8px 24px rgba(88, 94, 158, 0.1);
+    }
+
+    .nav-link.active::before {
+      position: absolute;
+      left: -1px;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      content: "";
+      border-radius: 0 4px 4px 0;
+      background: var(--indigo);
+    }
+
+    .nav-glyph,
+    .nav-avatar {
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+
+    .nav-glyph {
+      display: grid;
+      place-items: center;
+      color: #777c9d;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+    }
+
+    .nav-link.active .nav-glyph {
+      color: var(--indigo-deep);
+      background: rgba(98, 104, 217, 0.11);
+      border-color: rgba(98, 104, 217, 0.08);
+    }
+
+    .nav-avatar {
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-avatar.jiang {
+      color: #985a20;
+      background: linear-gradient(145deg, #fce9d2, #f3d3ae);
+      border: 1px solid rgba(255, 248, 236, 0.9);
+    }
+
+    .nav-avatar.an {
+      color: #14796f;
+      background: linear-gradient(145deg, #dbf4ef, #b8e8df);
+      border: 1px solid rgba(244, 255, 252, 0.9);
+    }
+
+    .nav-copy strong,
+    .nav-copy small {
+      display: block;
+    }
+
+    .nav-copy strong {
+      color: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .nav-copy small {
+      margin-top: 2px;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .side-note {
+      margin-top: auto;
+      padding: 18px 9px 2px;
+      border-top: 1px solid var(--line);
+    }
+
+    .side-note-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #5f6580;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #35a180;
+      box-shadow: 0 0 0 4px rgba(53, 161, 128, 0.1);
+    }
+
+    .side-note p {
+      margin-top: 7px;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    /* Workspace and top bar */
+    .workspace {
+      width: calc(100% - var(--sidebar));
+      min-width: 0;
+      min-height: 100vh;
+      margin-left: var(--sidebar);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      min-height: 70px;
+      padding: 12px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: rgba(246, 246, 253, 0.56);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: var(--faint);
+      font-size: 12.5px;
+    }
+
+    .breadcrumb .icon {
+      width: 14px;
+      height: 14px;
+      color: #b1b4c5;
+    }
+
+    .breadcrumb strong {
+      max-width: 360px;
+      overflow: hidden;
+      color: #4f5472;
+      font-weight: 700;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .back-button,
+    .period-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 6px 12px;
+      color: #626783;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      box-shadow: 0 3px 12px rgba(86, 92, 143, 0.045);
+      font-size: 12px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    button.back-button {
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    button.back-button:hover {
+      color: var(--indigo-deep);
+      background: rgba(255, 255, 255, 0.82);
+      transform: translateX(-2px);
+    }
+
+    .period-pill {
+      color: var(--indigo-deep);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .period-pill .icon {
+      color: var(--indigo);
+    }
+
+    .content {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 30px 36px 54px;
+    }
+
+    .route {
+      animation: route-in 0.36s ease both;
+    }
+
+    @keyframes route-in {
+      from {
+        opacity: 0;
+        transform: translateY(7px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 36px;
+      align-items: end;
+      padding: 10px 2px 28px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--indigo-deep);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .eyebrow-mark {
+      width: 18px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--indigo), var(--teal));
+    }
+
+    h1 {
+      margin: 13px 0 13px;
+      color: var(--ink);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    h1 .title-accent {
+      color: var(--indigo-deep);
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      color: #5e6380;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .hero-aside {
+      min-width: 210px;
+      padding: 7px 0 7px 28px;
+      border-left: 1px solid rgba(104, 109, 154, 0.16);
+    }
+
+    .period-cap {
+      color: var(--faint);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .period-year {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 1px 0 2px;
+      color: var(--indigo-deep);
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 46px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .period-year small {
+      color: #636887;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .period-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Metric strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 36px;
+      overflow: hidden;
+      background: var(--glass);
+      border: 1px solid var(--glass-line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .metric {
+      position: relative;
+      min-width: 0;
+      padding: 19px 22px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .metric + .metric::before {
+      position: absolute;
+      top: 19px;
+      bottom: 19px;
+      left: 0;
+      width: 1px;
+      content: "";
+      background: var(--line);
+    }
+
+    .metric-glyph {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--m-color, var(--indigo));
+      background: var(--m-soft, var(--indigo-soft));
+      border-radius: 13px;
+    }
+
+    .metric-copy {
+      min-width: 0;
+    }
+
+    .metric-value {
+      display: block;
+      color: var(--ink);
+      font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.18;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .metric-label {
+      display: block;
+      margin-top: 4px;
+      color: #585e7b;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .metric-sub {
+      display: block;
+      margin-top: 2px;
+      overflow: hidden;
+      color: var(--faint);
+      font-size: 10.5px;
+      line-height: 1.45;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Section headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin: 0 2px 17px;
+    }
+
+    .section-head h2 {
+      color: var(--ink);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .section-head p {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .section-rule {
+      width: 54px;
+      height: 4px;
+      margin-bottom: 3px;
+      flex: none;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--indigo), #9ca4ed);
+    }
+
+    /* Cards and tones */
+    .tone-indigo {
+      --accent: #5d63d4;
+      --accent-deep: #484db5;
+      --accent-soft: rgba(98, 104, 217, 0.125);
+      --accent-halo: rgba(98, 104, 217, 0.12);
+      --accent-wash: rgba(98, 104, 217, 0.115);
+    }
+
+    .tone-blue {
+      --accent: #397fc8;
+      --accent-deep: #286aa9;
+      --accent-soft: rgba(57, 127, 200, 0.12);
+      --accent-halo: rgba(57, 127, 200, 0.12);
+      --accent-wash: rgba(57, 127, 200, 0.105);
+    }
+
+    .tone-teal {
+      --accent: #168d82;
+      --accent-deep: #10766d;
+      --accent-soft: rgba(22, 141, 130, 0.12);
+      --accent-halo: rgba(22, 141, 130, 0.12);
+      --accent-wash: rgba(22, 141, 130, 0.105);
+    }
+
+    .tone-amber {
+      --accent: #bf782e;
+      --accent-deep: #9e611f;
+      --accent-soft: rgba(191, 120, 46, 0.125);
+      --accent-halo: rgba(191, 120, 46, 0.12);
+      --accent-wash: rgba(191, 120, 46, 0.11);
+    }
+
+    .tone-rose {
+      --accent: #b85770;
+      --accent-deep: #98415a;
+      --accent-soft: rgba(184, 87, 112, 0.12);
+      --accent-halo: rgba(184, 87, 112, 0.12);
+      --accent-wash: rgba(184, 87, 112, 0.105);
+    }
+
+    .tone-green {
+      --accent: #2d8d68;
+      --accent-deep: #237456;
+      --accent-soft: rgba(45, 141, 104, 0.12);
+      --accent-halo: rgba(45, 141, 104, 0.12);
+      --accent-wash: rgba(45, 141, 104, 0.105);
+    }
+
+    .tone-coral {
+      --accent: #ca6649;
+      --accent-deep: #a64e35;
+      --accent-soft: rgba(202, 102, 73, 0.12);
+      --accent-halo: rgba(202, 102, 73, 0.12);
+      --accent-wash: rgba(202, 102, 73, 0.105);
+    }
+
+    .tone-violet {
+      --accent: #8560ba;
+      --accent-deep: #6e4a9f;
+      --accent-soft: rgba(133, 96, 186, 0.12);
+      --accent-halo: rgba(133, 96, 186, 0.12);
+      --accent-wash: rgba(133, 96, 186, 0.105);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dash-grid > .work-card,
+    .dash-grid > .span-4,
+    .dash-grid > .span-5,
+    .dash-grid > .span-6,
+    .dash-grid > .span-7,
+    .dash-grid > .span-8,
+    .dash-grid > .span-12 {
+      grid-column: 1 / -1;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: 1 / -1; }
+
+    .work-card {
+      position: relative;
+      min-width: 0;
+      padding: 27px 30px 28px;
+      overflow: hidden;
+      background: linear-gradient(132deg, var(--accent-wash, rgba(98, 104, 217, 0.1)) 0%, rgba(255, 255, 255, 0.76) 31%, rgba(255, 255, 255, 0.57) 100%);
+      border: 1px solid var(--glass-line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .work-card::before {
+      position: absolute;
+      top: 27px;
+      left: 0;
+      width: 4px;
+      height: 46px;
+      content: "";
+      border-radius: 0 4px 4px 0;
+      background: var(--accent, var(--indigo));
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--accent-deep, var(--indigo-deep));
+      background: var(--accent-soft, var(--indigo-soft));
+      border: 1px solid color-mix(in srgb, var(--accent, var(--indigo)) 22%, white);
+      border-radius: 16px;
+    }
+
+    .card-icon .icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .card-heading {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-kicker {
+      display: block;
+      margin: 1px 0 3px;
+      color: var(--accent-deep, var(--indigo-deep));
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .card-title {
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .card-no {
+      margin-left: auto;
+      padding-top: 2px;
+      color: rgba(76, 81, 119, 0.32);
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .period-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      padding: 4px 9px;
+      color: var(--accent-deep, var(--indigo-deep));
+      background: var(--accent-soft, var(--indigo-soft));
+      border-radius: 999px;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .card-text {
+      max-width: 930px;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .card-lead {
+      max-width: 960px;
+      color: #414663;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .card-lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .card-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+      list-style: none;
+    }
+
+    .card-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.78;
+    }
+
+    .card-list li::before {
+      position: absolute;
+      top: 9px;
+      left: 1px;
+      width: 6px;
+      height: 6px;
+      content: "";
+      border-radius: 50%;
+      background: var(--accent, var(--indigo));
+      box-shadow: 0 0 0 4px var(--accent-halo, var(--indigo-soft));
+    }
+
+    .card-list strong {
+      color: #353a56;
+      font-weight: 700;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      color: var(--accent-deep, var(--indigo-deep));
+      background: var(--accent-soft, var(--indigo-soft));
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    /* Overview: system rollout */
+    .process-rail {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-top: 22px;
+    }
+
+    .process-step {
+      position: relative;
+      min-width: 0;
+      padding: 31px 12px 0 0;
+    }
+
+    .process-step::before {
+      position: absolute;
+      top: 7px;
+      left: 10px;
+      right: -2px;
+      height: 2px;
+      content: "";
+      background: rgba(98, 104, 217, 0.17);
+    }
+
+    .process-step:last-child::before {
+      right: calc(100% - 8px);
+    }
+
+    .process-step::after {
+      position: absolute;
+      top: 1px;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      content: "";
+      background: #fbfbff;
+      border: 4px solid var(--indigo);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(98, 104, 217, 0.09);
+    }
+
+    .process-step strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #454a67;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .process-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+
+    /* Overview: seal custody */
+    .custody-list {
+      margin-top: 14px;
+    }
+
+    .custody-row {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr) auto;
+      gap: 11px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .custody-row:last-child {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
+
+    .custody-date {
+      color: var(--indigo-deep);
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .custody-person strong {
+      display: block;
+      color: #373c59;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .custody-person small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .custody-count {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .custody-count strong {
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .custody-count span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .custody-final {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-top: 12px;
+      color: #28795f;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .custody-final .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .custody-final span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Overview: litigation */
+    .litigation-card {
+      background:
+        linear-gradient(132deg, rgba(184, 87, 112, 0.115), rgba(255, 255, 255, 0.82) 34%, rgba(247, 249, 255, 0.68));
+    }
+
+    .litigation-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .litigation-top .card-head {
+      margin-bottom: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #c76782, #a94e67);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(184, 87, 112, 0.24);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.045);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(184, 87, 112, 0.3);
+    }
+
+    .btn .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .litigation-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 30px;
+      align-items: center;
+      margin-top: 21px;
+      padding: 19px 0 20px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lit-counts {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .lit-datum {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .lit-datum + .lit-datum {
+      padding-left: 26px;
+      border-left: 1px solid var(--line);
+    }
+
+    .lit-number {
+      color: var(--accent-deep);
+      font-family: "Bahnschrift", "DIN Alternate", sans-serif;
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .lit-datum.arb .lit-number {
+      color: var(--teal);
+    }
+
+    .lit-datum-copy strong,
+    .lit-datum-copy small {
+      display: block;
+    }
+
+    .lit-datum-copy strong {
+      color: #373c59;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .lit-datum-copy small {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    .lit-status-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .lit-status-line span {
+      padding: 1px 7px;
+      color: var(--muted);
+      background: rgba(115, 120, 146, 0.075);
+      border-radius: 999px;
+      font-size: 10.5px;
+      line-height: 1.65;
+      white-space: nowrap;
+    }
+
+    .lit-summary {
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.85;
+    }
+
+    .lit-summary strong {
+      color: #363b58;
+      font-weight: 700;
+    }
+
+    .lit-summary .source-note {
+      display: block;
+      margin-top: 7px;
+      color: var(--faint);
+      font-size: 10.5px;
+      line-height: 1.55;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 18px;
+      margin-top: 21px;
+    }
+
+    .shot {
+      min-width: 0;
+    }
+
+    .shot-featured {
+      grid-column: auto;
+    }
+
+    .shot-open {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #edf0f8;
+      border: 1px solid rgba(102, 108, 170, 0.15);
+      border-radius: 17px;
+      box-shadow: 0 7px 22px rgba(70, 78, 127, 0.085);
+    }
+
+    .shot-frame {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #f1f2fa;
+    }
+
+    .shot-featured .shot-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .shot-open img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform 0.35s ease;
+    }
+
+    .shot-open:hover img,
+    .shot-open:focus-visible img {
+      transform: scale(1.012);
+    }
+
+    .shot-open:hover {
+      border-color: rgba(98, 104, 217, 0.3);
+    }
+
+    .shot-zoom {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      color: #fff;
+      background: rgba(37, 40, 63, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      opacity: 0;
+      backdrop-filter: blur(9px);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      transition: opacity 0.2s ease;
+    }
+
+    .shot-open:hover .shot-zoom,
+    .shot-open:focus-visible .shot-zoom {
+      opacity: 1;
+    }
+
+    .shot-zoom .icon {
+      width: 14px;
+      height: 14px;
+    }
+
+    .shot figcaption {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 3px 0;
+    }
+
+    .shot-label {
+      margin-top: 1px;
+      color: var(--indigo);
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.65;
+    }
+
+    .shot-copy {
+      min-width: 0;
+    }
+
+    .shot-copy strong {
+      display: block;
+      color: #3d425f;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .shot-copy span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.62;
+    }
+
+    /* Overview: remaining workstreams */
+    .partner-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .partner-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      color: #8f4b63;
+      background: rgba(184, 87, 112, 0.085);
+      border: 1px solid rgba(184, 87, 112, 0.12);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .partner-name .icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .keyword-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 8px;
+      margin-top: 13px;
+      color: var(--accent-deep, var(--indigo-deep));
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .keyword-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .keyword-line span:not(:last-child)::after {
+      width: 3px;
+      height: 3px;
+      content: "";
+      border-radius: 50%;
+      background: var(--accent, var(--indigo));
+      opacity: 0.55;
+    }
+
+    .project-card {
+      background:
+        linear-gradient(135deg, rgba(255, 248, 242, 0.83), rgba(255, 255, 255, 0.57) 58%, rgba(247, 248, 255, 0.68));
+    }
+
+    .project-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 13px;
+      align-items: center;
+      margin-top: 17px;
+    }
+
+    .project-node strong,
+    .project-node span {
+      display: block;
+    }
+
+    .project-node strong {
+      color: #454a67;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .project-node span {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .project-arrow {
+      color: rgba(202, 102, 73, 0.55);
+    }
+
+    .project-arrow .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* People links */
+    .people-section {
+      margin-top: 42px;
+    }
+
+    .people-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .person-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 17px;
+      align-items: center;
+      min-width: 0;
+      padding: 23px 24px;
+      overflow: hidden;
+      background: var(--glass);
+      border: 1px solid var(--glass-line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+    }
+
+    .person-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .person-card.jiang {
+      background: linear-gradient(135deg, rgba(255, 250, 244, 0.8), rgba(255, 255, 255, 0.52));
+    }
+
+    .person-card.an {
+      background: linear-gradient(135deg, rgba(242, 253, 250, 0.8), rgba(255, 255, 255, 0.52));
+    }
+
+    .person-avatar {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border-radius: 19px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .person-card.jiang .person-avatar {
+      color: #91531a;
+      background: linear-gradient(145deg, #fbe5cc, #efc38e);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 18px rgba(181, 111, 46, 0.15);
+    }
+
+    .person-card.an .person-avatar {
+      color: #116e66;
+      background: linear-gradient(145deg, #d4f2ec, #a3e1d6);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 18px rgba(22, 141, 130, 0.15);
+    }
+
+    .person-main {
+      min-width: 0;
+    }
+
+    .person-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .person-title strong {
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    .person-card.jiang .role-pill {
+      color: #965b22;
+      background: rgba(191, 120, 46, 0.115);
+    }
+
+    .person-card.an .role-pill {
+      color: #10766d;
+      background: rgba(22, 141, 130, 0.11);
+    }
+
+    .person-period {
+      margin-top: 2px;
+      color: var(--faint);
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .person-focus {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .person-go {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: #666b89;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 13px;
+      transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease;
+    }
+
+    .person-card.jiang:hover .person-go {
+      color: #fff;
+      background: #b9732e;
+      transform: translateX(3px);
+    }
+
+    .person-card.an:hover .person-go {
+      color: #fff;
+      background: #168d82;
+      transform: translateX(3px);
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 38px 0 0;
+      color: var(--faint);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .page-footer::before,
+    .page-footer::after {
+      width: 28px;
+      height: 1px;
+      content: "";
+      background: rgba(115, 120, 146, 0.22);
+    }
+
+    /* Personal dashboards */
+    .sub-route {
+      --person: var(--indigo);
+      --person-deep: var(--indigo-deep);
+      --person-soft: rgba(98, 104, 217, 0.12);
+    }
+
+    .sub-route.jiang-route {
+      --person: #bd742f;
+      --person-deep: #995a1c;
+      --person-soft: rgba(189, 116, 47, 0.12);
+    }
+
+    .sub-route.an-route {
+      --person: #168d82;
+      --person-deep: #10766d;
+      --person-soft: rgba(22, 141, 130, 0.11);
+    }
+
+    .profile-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 23px;
+      align-items: center;
+      padding: 9px 2px 27px;
+    }
+
+    .profile-avatar {
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border-radius: 28px;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .jiang-route .profile-avatar {
+      color: #8f531c;
+      background: linear-gradient(145deg, #fde8cf, #efc18a);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 13px 28px rgba(181, 111, 46, 0.18);
+    }
+
+    .an-route .profile-avatar {
+      color: #0e6e66;
+      background: linear-gradient(145deg, #d6f3ed, #9cded3);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 13px 28px rgba(22, 141, 130, 0.17);
+    }
+
+    .profile-overline {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--person-deep);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .profile-role {
+      display: inline-flex;
+      padding: 2px 9px;
+      color: var(--person-deep);
+      background: var(--person-soft);
+      border-radius: 999px;
+      font-size: 11px;
+      line-height: 1.65;
+    }
+
+    .profile-hero h1 {
+      margin: 7px 0 7px;
+      font-size: 40px;
+      line-height: 1.22;
+    }
+
+    .profile-hero h1 small {
+      margin-left: 10px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .profile-lead {
+      max-width: 790px;
+      color: #5e6380;
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    .profile-hero .hero-aside {
+      min-width: 228px;
+      border-left-color: color-mix(in srgb, var(--person) 25%, transparent);
+    }
+
+    .profile-hero .period-year {
+      color: var(--person-deep);
+      font-size: 36px;
+    }
+
+    .profile-hero .period-note {
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+    }
+
+    .metric-glyph.person-glyph {
+      color: var(--person-deep);
+      background: var(--person-soft);
+    }
+
+    .metric-value.person-value {
+      color: var(--person-deep);
+    }
+
+    .metric .m-teal {
+      --m-color: #168d82;
+      --m-soft: rgba(22, 141, 130, 0.12);
+    }
+
+    .metric .m-amber {
+      --m-color: #bf782e;
+      --m-soft: rgba(191, 120, 46, 0.125);
+    }
+
+    .metric .m-blue {
+      --m-color: #397fc8;
+      --m-soft: rgba(57, 127, 200, 0.12);
+    }
+
+    .metric .m-rose {
+      --m-color: #b85770;
+      --m-soft: rgba(184, 87, 112, 0.12);
+    }
+
+    .metric .m-green {
+      --m-color: #2d8d68;
+      --m-soft: rgba(45, 141, 104, 0.12);
+    }
+
+    /* Jiang Hang dashboard */
+    .approval-card {
+      background:
+        linear-gradient(132deg, rgba(98, 104, 217, 0.12), rgba(255, 255, 255, 0.8) 35%, rgba(244, 247, 254, 0.68));
+    }
+
+    .approval-layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 27px;
+      align-items: center;
+      margin-top: 3px;
+    }
+
+    .date-callout {
+      min-width: 150px;
+      padding: 4px 26px 4px 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .date-callout span,
+    .date-callout small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .date-callout strong {
+      display: block;
+      margin: 0 0 1px;
+      color: var(--indigo-deep);
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1.14;
+    }
+
+    .detail-list {
+      margin-top: 16px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr);
+      gap: 13px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .detail-key {
+      color: var(--accent-deep, var(--indigo-deep));
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .detail-value {
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .focus-note {
+      margin-top: 17px;
+      padding: 11px 0 11px 15px;
+      color: #4c526e;
+      border-left: 3px solid var(--accent, var(--indigo));
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .focus-note strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .case-focus {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .case-focus-item {
+      padding: 11px 0 10px 14px;
+      border-left: 2px solid var(--accent, var(--indigo));
+    }
+
+    .case-focus-item strong,
+    .case-focus-item span {
+      display: block;
+    }
+
+    .case-focus-item strong {
+      color: #383d5b;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .case-focus-item span {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    /* An Ziyue dashboard */
+    .rollout-card {
+      background:
+        linear-gradient(132deg, rgba(98, 104, 217, 0.12), rgba(255, 255, 255, 0.8) 35%, rgba(241, 250, 248, 0.68));
+    }
+
+    .rollout-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .rollout-meta .tag {
+      color: #4b50b6;
+      background: rgba(98, 104, 217, 0.105);
+    }
+
+    .rollout-card .process-rail {
+      margin-top: 24px;
+    }
+
+    .rollout-card .process-step strong {
+      font-size: 13.5px;
+    }
+
+    .rollout-card .process-step span {
+      font-size: 12px;
+    }
+
+    .rollout-card .process-step:nth-child(4)::after {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 5px rgba(22, 141, 130, 0.11);
+    }
+
+    .rollout-card .process-step:nth-child(4)::before {
+      background: linear-gradient(90deg, rgba(98, 104, 217, 0.2), rgba(22, 141, 130, 0.2));
+    }
+
+    .rollout-card .process-step:nth-child(5)::after {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 4px rgba(22, 141, 130, 0.09);
+    }
+
+    .seal-summary {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      margin: 4px 0 17px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .seal-big {
+      color: var(--amber);
+      font-family: "Bahnschrift", "DIN Alternate", sans-serif;
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .seal-big small {
+      margin-left: 4px;
+      color: #8f6a45;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .seal-caption strong,
+    .seal-caption span {
+      display: block;
+    }
+
+    .seal-caption strong {
+      color: #3e435f;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .seal-caption span {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+
+    .flow-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .flow-line span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent-deep, var(--indigo-deep));
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .flow-line .icon {
+      width: 14px;
+      height: 14px;
+      color: rgba(98, 104, 217, 0.6);
+    }
+
+    .ledger-lead {
+      max-width: 900px;
+    }
+
+    .feature-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 20px;
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+    }
+
+    .feature-item {
+      min-width: 0;
+      padding: 0 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .feature-item:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .feature-item:last-child {
+      padding-right: 0;
+    }
+
+    .feature-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #313653;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .feature-head .icon {
+      width: 18px;
+      height: 18px;
+      color: var(--blue);
+    }
+
+    .feature-item p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .client-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 1px 0 10px;
+    }
+
+    .client-cloud span {
+      padding: 4px 9px;
+      color: var(--teal);
+      background: rgba(22, 141, 130, 0.075);
+      border: 1px solid rgba(22, 141, 130, 0.09);
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    /* An Ziyue dashboard: park business support register */
+    .park-support-intro {
+      max-width: 960px;
+      color: #4d526e;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .park-case-list {
+      margin-top: 19px;
+      border-top: 1px solid rgba(22, 141, 130, 0.18);
+    }
+
+    .park-case {
+      display: grid;
+      grid-template-columns: 34px 142px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .park-index {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+      color: var(--accent-deep);
+      background: rgba(22, 141, 130, 0.1);
+      border: 1px solid rgba(22, 141, 130, 0.12);
+      border-radius: 10px;
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .park-subject {
+      padding-top: 1px;
+    }
+
+    .park-subject strong,
+    .park-subject small {
+      display: block;
+    }
+
+    .park-subject strong {
+      color: #2d4250;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .park-subject small {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.6;
+    }
+
+    .park-detail {
+      min-width: 0;
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.85;
+    }
+
+    .park-detail strong {
+      color: #35435a;
+      font-weight: 700;
+    }
+
+    .park-detail p + p {
+      margin-top: 6px;
+    }
+
+    .park-points {
+      display: grid;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .park-points li {
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .park-points li::before {
+      position: absolute;
+      top: 10px;
+      left: 1px;
+      width: 5px;
+      height: 5px;
+      content: "";
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-halo);
+    }
+
+    .inline-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0 3px;
+      padding: 1px 9px 2px;
+      color: #0d766d;
+      background: rgba(22, 141, 130, 0.105);
+      border: 1px solid rgba(22, 141, 130, 0.2);
+      border-radius: 999px;
+      font-weight: 700;
+      line-height: 1.65;
+      vertical-align: baseline;
+      white-space: nowrap;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .inline-doc-link .icon {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2;
+    }
+
+    .inline-doc-link:hover {
+      color: #fff;
+      background: var(--teal);
+      border-color: var(--teal);
+      box-shadow: 0 5px 13px rgba(22, 141, 130, 0.2);
+    }
+
+    .park-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .park-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      color: #526473;
+      background: rgba(90, 111, 128, 0.075);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    .park-status.done {
+      color: #1d7967;
+      background: rgba(22, 141, 130, 0.1);
+    }
+
+    .park-status.alert {
+      color: #9b4d61;
+      background: rgba(184, 87, 112, 0.1);
+    }
+
+    .park-common {
+      margin-top: 18px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(22, 141, 130, 0.18);
+    }
+
+    .park-common-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .park-common-title .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .park-common-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 13px;
+    }
+
+    .park-common-item {
+      min-width: 0;
+      padding: 0 22px;
+      border-left: 1px solid var(--line);
+    }
+
+    .park-common-item:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .park-common-item:last-child {
+      padding-right: 0;
+    }
+
+    .park-common-item strong {
+      display: block;
+      color: #35435a;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .park-common-item p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.78;
+    }
+
+    .firm-list {
+      margin-top: 12px;
+    }
+
+    .firm-row {
+      padding: 12px 0 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .firm-row:first-child {
+      padding-top: 4px;
+      border-top: 0;
+    }
+
+    .firm-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .firm-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .firm-head strong {
+      color: #383d5a;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .firm-head span {
+      padding: 1px 7px;
+      color: var(--accent-deep, var(--indigo-deep));
+      background: var(--accent-soft, var(--indigo-soft));
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .firm-row p {
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 15px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+    }
+
+    .mini-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 104px;
+      padding: 4px 8px;
+      color: var(--accent-deep, var(--indigo-deep));
+      background: var(--accent-soft, var(--indigo-soft));
+      border-radius: 9px;
+      font-family: "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      white-space: nowrap;
+    }
+
+    .mini-date .icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    .mini-date.plain {
+      color: var(--muted);
+      background: rgba(115, 120, 146, 0.075);
+    }
+
+    .timeline-copy {
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .timeline-copy strong {
+      color: #383d5a;
+      font-weight: 700;
+    }
+
+    .project-number {
+      color: var(--accent-deep, var(--indigo-deep));
+      font-weight: 700;
+    }
+
+    /* Image viewer */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(27, 29, 52, 0.64);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      animation: backdrop-in 0.22s ease both;
+    }
+
+    @keyframes backdrop-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      width: min(1180px, calc(100vw - 44px));
+      max-height: calc(100vh - 44px);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(249, 249, 254, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 23px;
+      box-shadow: 0 30px 80px rgba(20, 22, 48, 0.32);
+      animation: dialog-in 0.25s ease both;
+    }
+
+    @keyframes dialog-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 0 1px 13px;
+    }
+
+    .lightbox-head small {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--indigo-deep);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .lightbox-head h2 {
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .icon-button {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: #5c617e;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(98, 104, 217, 0.1);
+      border-radius: 12px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-button:hover {
+      color: var(--indigo-deep);
+      background: #fff;
+    }
+
+    .lightbox-media {
+      min-height: 0;
+      overflow: auto;
+      flex: 1;
+      background: #eef0f8;
+      border: 1px solid rgba(102, 108, 170, 0.13);
+      border-radius: 15px;
+    }
+
+    .lightbox-media img {
+      width: 100%;
+      height: auto;
+    }
+
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 13px 2px 0;
+    }
+
+    .lightbox-foot p {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    .lightbox-counter {
+      min-width: 46px;
+      color: #686d88;
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-nav .prev .icon {
+      transform: rotate(180deg);
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      :root {
+        --sidebar: 238px;
+      }
+
+      .sidebar {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .content {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .topbar {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .metric {
+        padding-left: 17px;
+        padding-right: 16px;
+        gap: 10px;
+      }
+
+      .metric-glyph {
+        width: 34px;
+        height: 34px;
+      }
+
+      .metric-value {
+        font-size: 22px;
+      }
+
+      .metric-label {
+        font-size: 11.5px;
+      }
+
+      .metric-sub {
+        font-size: 10px;
+      }
+
+      .work-card {
+        padding-left: 23px;
+        padding-right: 23px;
+      }
+
+      .lit-counts {
+        gap: 18px;
+      }
+
+      .lit-datum + .lit-datum {
+        padding-left: 18px;
+      }
+
+      .lit-number {
+        font-size: 43px;
+      }
+
+      .profile-hero {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .profile-hero .hero-aside {
+        grid-column: 2;
+        min-width: 0;
+        padding: 0;
+        border-left: 0;
+      }
+
+      .profile-hero .period-year {
+        display: inline-flex;
+        margin-right: 10px;
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        padding: 14px 22px 12px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      }
+
+      .brand {
+        padding: 0 2px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+      }
+
+      .brand-copy small {
+        display: none;
+      }
+
+      .side-nav {
+        display: flex;
+        gap: 8px;
+        margin-top: 13px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .side-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .side-nav + .nav-label,
+      .side-note,
+      .nav-label {
+        display: none;
+      }
+
+      .nav-link {
+        min-height: 46px;
+        padding: 6px 12px 6px 8px;
+        flex: none;
+        border-radius: 14px;
+      }
+
+      .nav-link.active::before {
+        display: none;
+      }
+
+      .nav-glyph,
+      .nav-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 10px;
+      }
+
+      .nav-copy strong {
+        font-size: 12.5px;
+      }
+
+      .nav-copy small {
+        display: none;
+      }
+
+      .workspace {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .topbar {
+        top: 0;
+        min-height: 60px;
+        padding: 10px 28px;
+      }
+
+      .content {
+        padding-top: 25px;
+      }
+
+      .span-4 {
+        grid-column: span 6;
+      }
+
+      .project-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .hero-aside {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+        padding: 0;
+        border-left: 0;
+      }
+
+      .period-year {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric:nth-child(3)::before {
+        display: none;
+      }
+
+      .metric:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+      }
+
+      .metric:nth-child(even)::before {
+        display: block;
+      }
+
+      .metric-sub {
+        font-size: 11px;
+      }
+
+      .span-7,
+      .span-5,
+      .span-6,
+      .span-8,
+      .span-4 {
+        grid-column: 1 / -1;
+      }
+
+      .approval-layout {
+        gap: 21px;
+      }
+
+      .people-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-hero {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 17px;
+      }
+
+      .profile-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 23px;
+        font-size: 29px;
+      }
+
+      .profile-hero h1 {
+        font-size: 34px;
+      }
+
+      .litigation-overview {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 10px 18px;
+      }
+
+      .content {
+        padding: 22px 18px 42px;
+      }
+
+      .breadcrumb > span:first-child,
+      .breadcrumb .icon {
+        display: none;
+      }
+
+      .breadcrumb strong {
+        max-width: 140px;
+      }
+
+      .period-pill {
+        max-width: 170px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .back-button {
+        width: 34px;
+        padding: 0;
+        justify-content: center;
+        font-size: 0;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+      }
+
+      .section-head h2 {
+        font-size: 21px;
+      }
+
+      .section-rule {
+        display: none;
+      }
+
+      .work-card {
+        padding: 23px 20px 24px;
+        border-radius: 21px;
+      }
+
+      .work-card::before {
+        left: 20px;
+      }
+
+      .process-rail {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 17px;
+      }
+
+      .process-step {
+        padding: 0 0 17px 29px;
+      }
+
+      .process-step:last-child {
+        padding-bottom: 0;
+      }
+
+      .process-step::before,
+      .process-step:last-child::before {
+        top: 9px;
+        bottom: -9px;
+        left: 6px;
+        right: auto;
+        width: 2px;
+        height: auto;
+      }
+
+      .process-step:last-child::before {
+        display: none;
+      }
+
+      .process-step::after {
+        top: 2px;
+        left: 0;
+        width: 14px;
+        height: 14px;
+      }
+
+      .custody-row {
+        grid-template-columns: 98px minmax(0, 1fr);
+      }
+
+      .custody-count {
+        grid-column: 2;
+        margin-top: -6px;
+      }
+
+      .custody-count strong {
+        font-size: 20px;
+      }
+
+      .litigation-top {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .litigation-top .btn {
+        width: 100%;
+      }
+
+      .lit-counts {
+        justify-content: space-between;
+      }
+
+      .lit-datum {
+        gap: 8px;
+      }
+
+      .lit-datum + .lit-datum {
+        padding-left: 14px;
+      }
+
+      .lit-number {
+        font-size: 40px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px 10px;
+      }
+
+      .shot-featured {
+        grid-column: auto;
+      }
+
+      .shot-featured .shot-frame,
+      .shot-frame {
+        aspect-ratio: 16 / 10;
+      }
+
+      .shot-open {
+        border-radius: 13px;
+        cursor: zoom-in;
+      }
+
+      .shot-zoom {
+        top: 6px;
+        right: 6px;
+        gap: 0;
+        padding: 6px;
+        font-size: 0;
+        opacity: 1;
+      }
+
+      .shot-zoom .icon {
+        width: 14px;
+        height: 14px;
+      }
+
+      .shot figcaption {
+        gap: 5px;
+        padding-top: 8px;
+      }
+
+      .shot-copy strong {
+        font-size: 12.5px;
+      }
+
+      .shot-copy span {
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .project-flow {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .project-arrow {
+        display: none;
+      }
+
+      .project-node {
+        padding-left: 13px;
+        border-left: 2px solid var(--accent);
+      }
+
+      .person-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 20px;
+      }
+
+      .person-go {
+        display: none;
+      }
+
+      .profile-hero {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .profile-avatar {
+        width: 62px;
+        height: 62px;
+        border-radius: 21px;
+        font-size: 26px;
+      }
+
+      .profile-hero .hero-aside {
+        grid-column: auto;
+      }
+
+      .profile-hero h1 {
+        font-size: 32px;
+      }
+
+      .profile-hero h1 small {
+        display: block;
+        margin: 2px 0 0;
+      }
+
+      .approval-layout {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .date-callout {
+        min-width: 0;
+        padding: 0 0 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .date-callout strong {
+        display: inline-block;
+        margin-right: 6px;
+        font-size: 36px;
+      }
+
+      .date-callout span,
+      .date-callout small {
+        display: inline;
+      }
+
+      .detail-row {
+        grid-template-columns: 1fr;
+        gap: 1px;
+      }
+
+      .case-focus {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-rail {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .feature-item,
+      .feature-item:first-child,
+      .feature-item:last-child {
+        padding: 0 0 0 13px;
+        border-left: 2px solid rgba(57, 127, 200, 0.28);
+      }
+
+      .park-case {
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 0 10px;
+        padding: 15px 0;
+      }
+
+      .park-index {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+      }
+
+      .park-detail {
+        grid-column: 2;
+        margin-top: 7px;
+        font-size: 13px;
+      }
+
+      .park-common-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .park-common-item,
+      .park-common-item:first-child,
+      .park-common-item:last-child {
+        padding: 0 0 0 12px;
+        border-left: 2px solid rgba(22, 141, 130, 0.24);
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .mini-date {
+        min-width: 0;
+        justify-self: start;
+      }
+
+      .lightbox {
+        padding: 10px;
+      }
+
+      .lightbox-dialog {
+        width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        padding: 14px;
+        border-radius: 19px;
+      }
+
+      .lightbox-foot {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .lightbox-foot p {
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .sidebar {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .topbar {
+        gap: 9px;
+      }
+
+      .top-actions {
+        gap: 6px;
+      }
+
+      .period-pill {
+        max-width: none;
+        padding: 6px 9px;
+        font-size: 11.5px;
+      }
+
+      .period-pill .icon {
+        display: none;
+      }
+
+      .metric {
+        padding: 15px 12px;
+        gap: 8px;
+      }
+
+      .metric-glyph {
+        width: 31px;
+        height: 31px;
+        border-radius: 11px;
+      }
+
+      .metric-glyph .icon {
+        width: 17px;
+        height: 17px;
+      }
+
+      .metric-value {
+        font-size: 20px;
+      }
+
+      .metric-label {
+        font-size: 11px;
+        white-space: normal;
+      }
+
+      .metric-sub {
+        display: none;
+      }
+
+      .card-head {
+        gap: 10px;
+      }
+
+      .card-head.badge-head {
+        flex-wrap: wrap;
+        row-gap: 8px;
+      }
+
+      .card-head.badge-head .card-heading {
+        flex: 1 1 calc(100% - 56px);
+      }
+
+      .card-head.badge-head .period-badge {
+        margin-left: 0;
+      }
+
+      .card-icon {
+        width: 41px;
+        height: 41px;
+        border-radius: 14px;
+      }
+
+      .card-title {
+        font-size: 17px;
+      }
+
+      .seal-summary {
+        gap: 13px;
+      }
+
+      .seal-big {
+        font-size: 48px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lucide-style outline icon symbols -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <symbol id="i-scale" viewBox="0 0 24 24">
+        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+        <path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+      </symbol>
+      <symbol id="i-dashboard" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/>
+        <rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+      </symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <symbol id="i-stamp" viewBox="0 0 24 24">
+        <path d="M5 22h14"/><path d="M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/>
+        <path d="M14 13V8.5C14 7 15 7 15 5c0-1.66-1.34-3-3-3s-3 1.34-3 3c0 2 1 2 1 3.5V13"/>
+      </symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24">
+        <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
+      </symbol>
+      <symbol id="i-building" viewBox="0 0 24 24">
+        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/>
+        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>
+      </symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24">
+        <rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+      </symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+      <symbol id="i-badge-check" viewBox="0 0 24 24">
+        <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>
+      </symbol>
+      <symbol id="i-gavel" viewBox="0 0 24 24">
+        <path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>
+      </symbol>
+      <symbol id="i-banknote" viewBox="0 0 24 24">
+        <rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>
+      </symbol>
+      <symbol id="i-file-text" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+      </symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 3 5-6"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="看板导航">
+      <a class="brand" href="#overview" aria-label="返回总看板">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
+        <span class="brand-copy">
+          <strong>法务看板</strong>
+          <small>LEGAL WORKBENCH</small>
+        </span>
+      </a>
+
+      <p class="nav-label">年度总结</p>
+      <nav class="side-nav" aria-label="工作总结看板">
+        <a class="nav-link" data-route-link="overview" href="#overview">
+          <span class="nav-glyph"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg></span>
+          <span class="nav-copy"><strong>总看板</strong><small>法务部阶段总结</small></span>
+        </a>
+      </nav>
+
+      <p class="nav-label">个人履职</p>
+      <nav class="side-nav" aria-label="个人工作看板">
+        <a class="nav-link" data-route-link="jiang" href="#jiang">
+          <span class="nav-avatar jiang" aria-hidden="true">姜</span>
+          <span class="nav-copy"><strong>姜航</strong><small>法务主管 · 12月</small></span>
+        </a>
+        <a class="nav-link" data-route-link="an" href="#an">
+          <span class="nav-avatar an" aria-hidden="true">安</span>
+          <span class="nav-copy"><strong>安子玥</strong><small>法务专员 · 6—12月</small></span>
+        </a>
+      </nav>
+
+      <div class="side-note">
+        <div class="side-note-label"><span class="status-dot" aria-hidden="true"></span>年度回顾档案</div>
+        <p>工作内容整理自部门及个人总结，案件数据取自系统截图。</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb" aria-label="当前位置">
+          <span>法务看板</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+          <strong id="topbar-title">法务部阶段性工作总结</strong>
+        </div>
+        <div class="top-actions">
+          <button class="back-button" id="back-to-overview" type="button" hidden>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+            返回总看板
+          </button>
+          <div class="period-pill">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>
+            <span id="topbar-period">2026 年度</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <!-- ==================== 总看板 ==================== -->
+        <section class="route overview-route" id="view-overview" data-view="overview">
+          <div class="hero">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>2026 年度 · 阶段性回顾</div>
+              <h1><span class="title-accent">法务部</span>阶段性工作总结</h1>
+              <p class="hero-lead">以数字化系统为底座，以合规审核和案件管理为抓手，向前支撑园区多业态经营，向后协同重点项目落地。法务部围绕七条工作主线，推动专业支持与业务发展同频。</p>
+            </div>
+            <div class="hero-aside" aria-label="回顾周期">
+              <div class="period-cap">回顾周期 · REVIEW PERIOD</div>
+              <div class="period-year">2026 <small>年度</small></div>
+              <div class="period-note">阶段性总结 · 年度回顾</div>
+            </div>
+          </div>
+
+          <div class="metrics" aria-label="法务部工作概览">
+            <div class="metric">
+              <span class="metric-glyph"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">07</strong><span class="metric-label">核心工作模块</span><span class="metric-sub">七条主线协同推进</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-rose"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">8 + 1</strong><span class="metric-label">诉讼 / 仲裁案件</span><span class="metric-sub">系统台账截图口径</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-teal"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">02</strong><span class="metric-label">个人履职看板</span><span class="metric-sub">法务主管 · 法务专员</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-green"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">11.20</strong><span class="metric-label">印章交接节点</span><span class="metric-sub">印章已交接出法务部</span></div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2>七大工作主线</h2>
+              <p>从系统底座到项目一线，集中呈现本阶段重点履职成果。</p>
+            </div>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="dash-grid">
+            <!-- 01 -->
+            <article class="work-card tone-indigo span-7" id="module-system">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">系统建设</span><h3 class="card-title">推进 HKMS 2.0 事项模块落地</h3></div>
+                <span class="card-no" aria-hidden="true">01</span>
+              </header>
+              <p class="card-text">围绕历史数据、分类规则、业务培训与使用反馈全链条推进，让事项管理从“上线”走向“好用”。</p>
+              <div class="process-rail" aria-label="HKMS 2.0 事项模块落地过程">
+                <div class="process-step"><strong>历史核对</strong><span>历史审批链核对分类</span></div>
+                <div class="process-step"><strong>合同导入</strong><span>租赁合同导入系统</span></div>
+                <div class="process-step"><strong>规则确认</strong><span>业务分类规则确认</span></div>
+                <div class="process-step"><strong>培训上线</strong><span>面向业务开展培训</span></div>
+                <div class="process-step"><strong>反馈迭代</strong><span>收集反馈持续优化</span></div>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="work-card tone-amber span-5" id="module-seal">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">合规审核</span><h3 class="card-title">用印审核与印章保管</h3></div>
+                <span class="card-no" aria-hidden="true">02</span>
+              </header>
+              <p class="card-text">落实用印合规审核，严把文件法律风险；做好印章保管及分阶段衔接。</p>
+              <div class="custody-list" aria-label="印章保管阶段">
+                <div class="custody-row">
+                  <span class="custody-date">08.31 — 10.20</span>
+                  <div class="custody-person"><strong>安子玥保管</strong><small>境内 · 除弈工分信息外</small></div>
+                  <div class="custody-count"><strong>23</strong><span>枚</span></div>
+                </div>
+                <div class="custody-row">
+                  <span class="custody-date">10.20 — 11.20</span>
+                  <div class="custody-person"><strong>冯双保管</strong><small>境内 · 含弈工分信息</small></div>
+                  <div class="custody-count"><strong>24</strong><span>枚</span></div>
+                </div>
+                <div class="custody-final">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                  2026.11.20 <span>印章已交接出法务部</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="work-card tone-rose span-12 litigation-card" id="module-litigation">
+              <div class="litigation-top">
+                <header class="card-head">
+                  <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
+                  <div class="card-heading"><span class="card-kicker">案件管理</span><h3 class="card-title">搭建并持续完善系统诉讼案件台账</h3></div>
+                  <span class="card-no" aria-hidden="true">03</span>
+                </header>
+                <a class="btn" id="litigation-link" href="https://averi-0205.github.io/Legal-Management-System/#lit" target="_blank" rel="noopener noreferrer" title="打开法务管理系统诉讼管理">
+                  进入诉讼管理
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                </a>
+              </div>
+
+              <div class="litigation-overview">
+                <div class="lit-counts" aria-label="系统案件数量">
+                  <div class="lit-datum">
+                    <span class="lit-number">8</span>
+                    <div class="lit-datum-copy">
+                      <strong>诉讼案件</strong>
+                      <small>截图所列案件状态</small>
+                      <div class="lit-status-line" aria-label="诉讼状态分布"><span>一审中 4</span><span>诉前 3</span><span>执行中 1</span></div>
+                    </div>
+                  </div>
+                  <div class="lit-datum arb">
+                    <span class="lit-number">1</span>
+                    <div class="lit-datum-copy"><strong>仲裁案件</strong><small>台账分类统计</small></div>
+                  </div>
+                </div>
+                <p class="lit-summary"><strong>以台账串联案件全周期。</strong>系统涵盖案件总览、进程跟踪、证据材料归集及文书在线预览，及时汇总各案进展，方便随时查阅案件材料与办理动态，为跟进在办案件提供集中、清晰的工作入口。<span class="source-note">数据口径：据所附系统“案件总览”截图整理，仅用于本次总结展示。</span></p>
+              </div>
+
+              <div class="gallery" aria-label="诉讼管理系统截图">
+                <figure class="shot shot-featured">
+                  <button class="shot-open" type="button" data-shot="0" aria-label="放大查看案件总览截图">
+                    <span class="shot-frame"><img src="assets/case-overview.png" width="2100" height="1135" alt="法务管理系统诉讼案件总览，展示案件名称、案由、受理法院、案件状态、代理人与诉讼标的等信息"></span>
+                    <span class="shot-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>放大预览</span>
+                  </button>
+                  <figcaption><span class="shot-label">01</span><div class="shot-copy"><strong>案件总览</strong><span>集中呈现案由、受理法院、案件状态、代理人及诉讼标的等关键信息，一览诉讼与仲裁案件。</span></div></figcaption>
+                </figure>
+                <figure class="shot">
+                  <button class="shot-open" type="button" data-shot="1" aria-label="放大查看案件进程截图">
+                    <span class="shot-frame"><img src="assets/case-progress.png" width="1782" height="1189" alt="案件进程节点时间轴，展示易合坊本诉租赁合同纠纷的开庭、调解与诉讼请求变化" loading="lazy"></span>
+                    <span class="shot-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>放大预览</span>
+                  </button>
+                  <figcaption><span class="shot-label">02</span><div class="shot-copy"><strong>案件进程</strong><span>以时间轴记录立案、开庭、调解与答辩等关键节点，动态留痕案件进展。</span></div></figcaption>
+                </figure>
+                <figure class="shot">
+                  <button class="shot-open" type="button" data-shot="2" aria-label="放大查看证据材料截图">
+                    <span class="shot-frame"><img src="assets/case-evidence.png" width="1662" height="1195" alt="腾跃租赁合同纠纷证据材料清单，展示文件名称、来源、存储位置、大小及预览下载操作" loading="lazy"></span>
+                    <span class="shot-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>放大预览</span>
+                  </button>
+                  <figcaption><span class="shot-label">03</span><div class="shot-copy"><strong>证据材料</strong><span>合同、函件等证据统一归集，文件来源、存储位置及大小清晰可查。</span></div></figcaption>
+                </figure>
+                <figure class="shot">
+                  <button class="shot-open" type="button" data-shot="3" aria-label="放大查看文书在线预览截图">
+                    <span class="shot-frame"><img src="assets/case-preview.png" width="1767" height="1296" alt="法务管理系统在线预览应诉通知书PDF，带页码、缩放、搜索、打印与下载工具栏" loading="lazy"></span>
+                    <span class="shot-zoom"><svg class="icon" aria-hidden="true"><use href="#i-zoom-in"></use></svg>放大预览</span>
+                  </button>
+                  <figcaption><span class="shot-label">04</span><div class="shot-copy"><strong>文书预览</strong><span>应诉通知书等案件材料在线打开，翻阅、检索与材料跟进更加便捷。</span></div></figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="work-card tone-blue span-4" id="module-firms">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">专业协同</span><h3 class="card-title">对接外部律所</h3></div>
+                <span class="card-no" aria-hidden="true">04</span>
+              </header>
+              <div class="partner-names" aria-label="合作律师事务所">
+                <span class="partner-name"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg>汉盛律所</span>
+                <span class="partner-name"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg>岳成律所</span>
+              </div>
+              <p class="card-text">同步案件办理进度，核对法律服务时长及费用，做好内外信息衔接，让外部专业力量精准支撑公司法律事务。</p>
+            </article>
+
+            <!-- 05 -->
+            <article class="work-card tone-teal span-4" id="module-park">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">业务支撑</span><h3 class="card-title">园区各业态法律服务</h3></div>
+                <span class="card-no" aria-hidden="true">05</span>
+              </header>
+              <p class="card-text">面向园区各业态客户提供法律风险分析、合同审核、文书拟定与日常法律咨询；梳理并迭代标准合同文本，同步收集收储影响园区经营的相关证据。</p>
+              <div class="keyword-line" aria-label="园区法律服务工作关键词"><span>风险分析</span><span>合同审核</span><span>文书拟定</span><span>标准文本</span><span>证据收集</span></div>
+            </article>
+
+            <!-- 06 -->
+            <article class="work-card tone-green span-4" id="module-registry">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">基础管理</span><h3 class="card-title">工商事务与档案管理</h3></div>
+                <span class="card-no" aria-hidden="true">06</span>
+              </header>
+              <p class="card-text">完成公司档案电子化整理，推进民非主体法定代表人变更、章程核准及证照续期等工商事务，为公司规范运营夯实基础资料支撑。</p>
+              <div class="keyword-line" aria-label="工商与档案工作关键词"><span>档案电子化</span><span>民非主体变更</span><span>证照续期</span></div>
+            </article>
+
+            <!-- 07 -->
+            <article class="work-card tone-coral span-12 project-card" id="module-project">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">重点项目协同</span><h3 class="card-title">配合富平 99 收储项目</h3></div>
+                <span class="card-no" aria-hidden="true">07</span>
+              </header>
+              <p class="card-text">紧贴项目节奏，为富平 99 收储项目提供谈判支持、协议审核及款项请款等协同保障，推动法律工作与项目节点有效衔接。</p>
+              <div class="project-flow" aria-label="富平99项目工作链条">
+                <div class="project-node"><strong>2769 号事项谈判</strong><span>配合项目谈判，跟进沟通进展</span></div>
+                <span class="project-arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                <div class="project-node"><strong>协议审核与签署</strong><span>做好协议审查及上游、下游签署衔接</span></div>
+                <span class="project-arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                <div class="project-node"><strong>款项请款</strong><span>协同做好项目款项请款工作</span></div>
+              </div>
+            </article>
+          </div>
+
+          <section class="people-section" aria-labelledby="people-title">
+            <div class="section-head">
+              <div>
+                <h2 id="people-title">个人履职看板</h2>
+                <p>部门协同之外，走近两位法务同事的年度工作现场。</p>
+              </div>
+              <span class="section-rule" aria-hidden="true"></span>
+            </div>
+            <div class="people-grid">
+              <a class="person-card jiang" href="#jiang">
+                <span class="person-avatar" aria-hidden="true">姜</span>
+                <span class="person-main">
+                  <span class="person-title"><strong>姜航</strong><span class="role-pill">法务主管</span></span>
+                  <span class="person-period">2026.12.01 — 2026.12.31 · 月度工作总结</span>
+                  <span class="person-focus">用印合规审核 · 园区业务支持 · 案件统筹与日常法律支持</span>
+                </span>
+                <span class="person-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </a>
+              <a class="person-card an" href="#an">
+                <span class="person-avatar" aria-hidden="true">安</span>
+                <span class="person-main">
+                  <span class="person-title"><strong>安子玥</strong><span class="role-pill">法务专员</span></span>
+                  <span class="person-period">2026.06.01 — 2026.12.31 · 系统与日常工作总结</span>
+                  <span class="person-focus">HKMS 2.0 系统落地 · 用印与印章管理 · 诉讼台账及综合法务支持</span>
+                </span>
+                <span class="person-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"></use></svg></span>
+              </a>
+            </div>
+          </section>
+
+          <footer class="page-footer">法务部 · 2026 年度工作总结</footer>
+        </section>
+
+        <!-- ==================== 姜航子看板 ==================== -->
+        <section class="route sub-route jiang-route" id="view-jiang" data-view="jiang" hidden>
+          <div class="profile-hero">
+            <div class="profile-avatar" aria-hidden="true">姜</div>
+            <div>
+              <div class="profile-overline">个人履职看板 <span class="profile-role">法务主管</span></div>
+              <h1>姜航<small>2026 年 12 月工作总结</small></h1>
+              <p class="profile-lead">立足用印合规把关，深入园区业务场景，统筹案件台账与重点案件跟进，以专业判断和高效协同支撑公司经营管理。</p>
+            </div>
+            <div class="hero-aside" aria-label="总结周期">
+              <div class="period-cap">总结周期 · REVIEW PERIOD</div>
+              <div class="period-year">2026.12.01 — 12.31</div>
+              <div class="period-note">十二月度工作总结</div>
+            </div>
+          </div>
+
+          <div class="metrics" aria-label="姜航工作概览">
+            <div class="metric">
+              <span class="metric-glyph person-glyph"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value person-value">05</strong><span class="metric-label">重点履职板块</span><span class="metric-sub">审核 · 园区 · 案件 · 咨询</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-amber"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">12.04</strong><span class="metric-label">用印审核承接</span><span class="metric-sub">自该日起承接合规审核</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-rose"><svg class="icon" aria-hidden="true"><use href="#i-gavel"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">02</strong><span class="metric-label">重点跟进案件</span><span class="metric-sub">两案同步跟进</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-blue"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">03</strong><span class="metric-label">重点园区业务</span><span class="metric-sub">健食 · 游泳池 · 茜卡</span></div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2>十二月履职全景</h2>
+              <p>以合规审核守住底线，以主动服务贴近业务，以案件统筹推动落实。</p>
+            </div>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="dash-grid">
+            <article class="work-card tone-indigo span-12 approval-card">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">合规把关</span><h3 class="card-title">用印审批法律审核</h3></div>
+                <span class="card-no" aria-hidden="true">01</span>
+              </header>
+              <div class="approval-layout">
+                <div class="date-callout"><span>承接节点</span><strong>12.04</strong><small>2026 年</small></div>
+                <div>
+                  <p class="card-lead">自 <strong>2026 年 12 月 4 日</strong>起，承接除<strong>人才系小额标准文件</strong>以外全部用印申请的法务合规审核，围绕用印文件的合法合规性、风险点及责任边界进行审查，切实把好文件法律风险关。</p>
+                  <div class="tag-row" aria-label="审核范围关键词"><span class="tag">承接范围 · 除人才系小额标准文件外</span><span class="tag">全部用印申请</span><span class="tag">法务合规审核</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card tone-amber span-7">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">业务支持</span><h3 class="card-title">园区业务法律支持</h3></div>
+                <span class="card-no" aria-hidden="true">02</span>
+              </header>
+              <p class="card-text">聚焦健食、游泳池、茜卡等重点场景，及时回应业务一线的法律需求，把风险研判、合同审核和文书支持做在业务前面。</p>
+              <div class="detail-list">
+                <div class="detail-row">
+                  <span class="detail-key">健食项目</span>
+                  <p class="detail-value">开展法律风险研判，配合起草、拟定解除函等相关文书。</p>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key">游泳池新客户</span>
+                  <p class="detail-value">配合戴总开展游泳池新客户业务风险分析，审核游泳池相关租赁合同。</p>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key">各类业务文件</span>
+                  <p class="detail-value">根据业务实际需求，审核申请书、解除协议、结算协议等各类协议文件。</p>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-key">其他日常需求</span>
+                  <p class="detail-value">响应园区其他零散业务的法律需求，及时提供合规意见。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card tone-blue span-5">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">案件统筹</span><h3 class="card-title">案件台账管理</h3></div>
+                <span class="card-no" aria-hidden="true">03</span>
+              </header>
+              <p class="card-lead">跟进系统诉讼台账建设工作，推动案件信息从“建起来”到“准起来、用起来”。</p>
+              <p class="focus-note"><strong>督办落实：</strong>督促安子玥完成案件台账的调整、补充与完善，保障台账信息准确、完整、及时。</p>
+              <div class="tag-row" aria-label="案件台账管理关键词"><span class="tag">跟进建设</span><span class="tag">调整补充</span><span class="tag">信息准确完整</span></div>
+            </article>
+
+            <article class="work-card tone-rose span-7">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-gavel"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">在办案件</span><h3 class="card-title">重点案件跟进推进</h3></div>
+                <span class="card-no" aria-hidden="true">04</span>
+              </header>
+              <p class="card-lead">通过微信、电话、线下会议等多种方式，与 <strong>Mike、刘心雨律师</strong>保持密切沟通，跟进案件办理进展，同步讨论案件思路与处理方案。</p>
+              <div class="case-focus" aria-label="重点跟进案件">
+                <div class="case-focus-item"><strong>济南路房屋案件</strong><span>持续跟进进展 · 沟通办理思路</span></div>
+                <div class="case-focus-item"><strong>汇禾执行异议案件</strong><span>持续跟进进展 · 会商处理方案</span></div>
+              </div>
+            </article>
+
+            <article class="work-card tone-teal span-5">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">日常支持</span><h3 class="card-title">法律咨询与文书协助</h3></div>
+                <span class="card-no" aria-hidden="true">05</span>
+              </header>
+              <p class="card-text">承接公司各部门日常法律咨询，覆盖贷款相关法律问题；起草、修订安全承诺书、工作联系函等各类法律函件与文书，以专业支持业务合规落地。</p>
+              <div class="tag-row" aria-label="日常法律支持关键词"><span class="tag">贷款法律咨询</span><span class="tag">安全承诺书</span><span class="tag">工作联系函</span><span class="tag">日常文书支持</span></div>
+            </article>
+          </div>
+
+          <footer class="page-footer">姜航 · 法务主管 · 2026.12</footer>
+        </section>
+
+        <!-- ==================== 安子玥子看板 ==================== -->
+        <section class="route sub-route an-route" id="view-an" data-view="an" hidden>
+          <div class="profile-hero">
+            <div class="profile-avatar" aria-hidden="true">安</div>
+            <div>
+              <div class="profile-overline">个人履职看板 <span class="profile-role">法务专员</span></div>
+              <h1>安子玥<small>2026 年 6—12 月工作总结</small></h1>
+              <p class="profile-lead">从 HKMS 2.0 事项模块落地，到用印、案件台账、园区支持、律所协同、工商档案及重点项目，以细致执行连接系统与日常，让法务基础工作更扎实、更高效。</p>
+            </div>
+            <div class="hero-aside" aria-label="总结周期">
+              <div class="period-cap">总结周期 · REVIEW PERIOD</div>
+              <div class="period-year">2026.06.01 — 12.31</div>
+              <div class="period-note">系统工作 + 日常法务</div>
+            </div>
+          </div>
+
+          <div class="metrics" aria-label="安子玥工作概览">
+            <div class="metric">
+              <span class="metric-glyph m-teal"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">2026.08</strong><span class="metric-label">事项模块启用</span><span class="metric-sub">HKMS 2.0 正式上线</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">05</strong><span class="metric-label">系统落地步骤</span><span class="metric-sub">五步闭环推进</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-amber"><svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">23</strong><span class="metric-label">枚印章保管</span><span class="metric-sub">2026.08.31 — 10.20</span></div>
+            </div>
+            <div class="metric">
+              <span class="metric-glyph m-rose"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+              <div class="metric-copy"><strong class="metric-value">02</strong><span class="metric-label">家外部合作律所</span><span class="metric-sub">汉盛 · 岳成</span></div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2>Part 1 · 系统工作</h2>
+              <p>2026.06.01 — 12.31 · 围绕 HKMS 2.0 事项模块落地开展全流程工作。</p>
+            </div>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="dash-grid">
+            <article class="work-card tone-indigo span-12 rollout-card">
+              <header class="card-head badge-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">系统建设</span><h3 class="card-title">HKMS 2.0 事项模块落地</h3></div>
+                <span class="period-badge"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.06 — 2026.12</span>
+              </header>
+              <p class="card-lead">从前期历史数据梳理、规则共建，到上线培训与后续反馈收集，全程参与事项模块建设，推动系统在 <strong>2026 年 8 月正式启用</strong>并持续迭代。</p>
+              <div class="rollout-meta" aria-label="系统落地重点关键词"><span class="tag">历史审批链核对</span><span class="tag">租赁合同导入</span><span class="tag">事项分类标准</span><span class="tag">跨部门协同</span><span class="tag">上线培训</span><span class="tag">反馈优化</span></div>
+              <div class="process-rail" aria-label="HKMS 2.0 系统落地五步">
+                <div class="process-step"><strong>历史核对</strong><span>人工核对、分类整理2024—2026年历史审批链。</span></div>
+                <div class="process-step"><strong>合同迁移</strong><span>导入2022.06—2026.06商办租赁合同，匹配对应审批链。</span></div>
+                <div class="process-step"><strong>规则共建</strong><span>对接商办、物业、人力、财务账务，确定一、二级分类标准。</span></div>
+                <div class="process-step"><strong>培训启用</strong><span>2026年8月正式启用，为商办、人力资源同事开展操作培训。</span></div>
+                <div class="process-step"><strong>反馈迭代</strong><span>收集上线后使用反馈，整理优化建议提交陈圆，用于系统迭代。</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="section-head" style="margin-top:38px">
+            <div>
+              <h2>Part 2 · 日常法务</h2>
+              <p>覆盖用印、印章、案件、园区、律所、工商档案及重点项目，夯实日常法务支撑。</p>
+            </div>
+            <span class="section-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="dash-grid">
+            <article class="work-card tone-blue span-6">
+              <header class="card-head badge-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">用印管理</span><h3 class="card-title">用印审核及文件上传</h3></div>
+                <span class="period-badge">08.01 — 12.31</span>
+              </header>
+              <p class="card-text">负责境内用印审批的法律审核，对用印文件进行合规把关；审批完成后及时扫描文件并上传系统归档，形成“审核—用印—扫描—归档”的工作闭环。</p>
+              <div class="flow-line" aria-label="用印工作流程"><span><svg class="icon"><use href="#i-shield-check"></use></svg>法律审核</span><span><svg class="icon"><use href="#i-chevron-right"></use></svg>扫描文件</span><span><svg class="icon"><use href="#i-chevron-right"></use></svg>上传归档</span></div>
+            </article>
+
+            <article class="work-card tone-amber span-6">
+              <header class="card-head badge-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-stamp"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">印章保管</span><h3 class="card-title">境内印章管理与用印</h3></div>
+                <span class="period-badge">08.31 — 10.20</span>
+              </header>
+              <div class="seal-summary">
+                <div class="seal-big">23<small>枚</small></div>
+                <div class="seal-caption"><strong>境内印章保管</strong><span>范围为除弈工分信息以外的印章，负责印章日常管理及用印。</span></div>
+              </div>
+              <div class="tag-row" aria-label="印章管理关键词"><span class="tag">2026.08.31 起</span><span class="tag">至 2026.10.20</span><span class="tag">规范保管</span><span class="tag">用印执行</span></div>
+            </article>
+
+            <article class="work-card tone-violet span-12">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">案件管理</span><h3 class="card-title">案件台账搭建与跟进</h3></div>
+                <span class="card-no" aria-hidden="true">03</span>
+              </header>
+              <p class="card-text ledger-lead">案件台账在系统<strong>【诉讼管理数据】</strong>板块，支持一键跳转。跟进各案件并及时汇总案件情况，让案件材料、办理进度与关键信息集中呈现，为诉讼管理提供清晰、便捷的数字化工作入口。</p>
+              <div class="feature-rail" aria-label="诉讼台账主要功能">
+                <div class="feature-item">
+                  <div class="feature-head"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg>案件总览</div>
+                  <p>集中查看案件信息与办理状态，关键事项一目了然。</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-head"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>案件进程跟踪</div>
+                  <p>持续跟进各案件进展，及时汇总、更新案件情况。</p>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-head"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>文件在线预览</div>
+                  <p>在线查看案件材料与进度，查阅更便捷、跟进更高效。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card tone-teal span-12" id="module-park-support">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">园区支持</span><h3 class="card-title">多业态园区业务支持</h3></div>
+                <span class="card-no" aria-hidden="true">04</span>
+              </header>
+              <p class="park-support-intro">围绕园区多业态经营场景，逐项跟进履约风险、函件拟制、租金催收、商务条款、合同拟写及场地条件等问题，为业务谈判、风险处置和日常经营提供法律支持。</p>
+
+              <div class="park-case-list" aria-label="多业态园区业务支持事项">
+                <section class="park-case" aria-labelledby="park-case-basketball">
+                  <span class="park-index" aria-hidden="true">01</span>
+                  <div class="park-subject"><strong id="park-case-basketball">篮羽馆</strong><small>承租方 · 达者笃行</small></div>
+                  <div class="park-detail">
+                    <ul class="park-points">
+                      <li><strong>履约风险：</strong>按照合同约定，达者笃行应于 2026-08-31 前向我司预付 10—12 月租金，但经我司多次催告仍未支付。经公司评估，其可能存在履约能力不足风险。</li>
+                      <li><strong>解约与腾退：</strong>我司于 2026-09-09 发出解除函，要求对方在 14 日内腾退返还场地（即 2026-09-24）；2026-09-22 发出最后一次腾退催告函，2026-09-24 收回篮球馆。</li>
+                      <li><strong>羽毛球馆安排：</strong>暂时同意达者笃行继续经营羽毛球馆，按租金标准支付占用费。</li>
+                      <li><strong>文书支持：</strong>相关函件均由本人拟制初稿，经张律师确认后使用。</li>
+                    </ul>
+                    <div class="park-status-row" aria-label="篮羽馆处置节点"><span class="park-status alert">多次催告未付</span><span class="park-status done">2026-09-24 收回篮球馆</span><span class="park-status">羽毛球馆按租金标准收占用费</span></div>
+                  </div>
+                </section>
+
+                <section class="park-case" aria-labelledby="park-case-xiqika">
+                  <span class="park-index" aria-hidden="true">02</span>
+                  <div class="park-subject"><strong id="park-case-xiqika">茜卡</strong><small>上海茜卡实业有限公司</small></div>
+                  <div class="park-detail">
+                    <ul class="park-points">
+                      <li><strong>租赁梳理：</strong>对照合同应收与账务实收，分 C117、C222-C223 及二层公共区域梳理租赁情况，形成 <a class="inline-doc-link" id="xiqika-timeline-link" href="assets/xiqika-timeline.html" target="_blank" rel="noopener noreferrer" title="打开茜卡租赁情况时间轴">茜卡时间轴<svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>，为识别应收实收差异、核查欠款和推进催收提供依据。</li>
+                      <li><strong>催收支持：</strong>协助业务同事拟定催款函，并跟进后续催款工作。</li>
+                      <li><strong>文书拟制：</strong>根据戴总要求拟写申请书，经姜老师确认。</li>
+                    </ul>
+                    <div class="park-status-row" aria-label="茜卡工作成果"><span class="park-status done">合同应收 × 账务实收</span><span class="park-status">催款函拟制及催款</span><span class="park-status">申请书拟写</span></div>
+                  </div>
+                </section>
+
+                <section class="park-case" aria-labelledby="park-case-shiying">
+                  <span class="park-index" aria-hidden="true">03</span>
+                  <div class="park-subject"><strong id="park-case-shiying">世瀛</strong><small>租金调整诉求</small></div>
+                  <div class="park-detail">
+                    <p>世瀛多次来函要求降低租金。根据黄总要求，对接张律师研究应对并拟定回函，稳妥回应其租金调整诉求。</p>
+                    <div class="park-status-row" aria-label="世瀛工作关键词"><span class="park-status alert">多次来函要求降租</span><span class="park-status">对接张律师</span><span class="park-status done">回函拟定</span></div>
+                  </div>
+                </section>
+
+                <section class="park-case" aria-labelledby="park-case-pool">
+                  <span class="park-index" aria-hidden="true">04</span>
+                  <div class="park-subject"><strong id="park-case-pool">游泳池意向客户</strong><small>需求书面化与文本定稿</small></div>
+                  <div class="park-detail">
+                    <p>将戴总关于游泳池意向客户的口头要求整理为书面材料，反馈张律师；并与相关方多次沟通，推动文本形成定稿。</p>
+                    <div class="park-status-row" aria-label="游泳池意向客户工作关键词"><span class="park-status">口头要求书面化</span><span class="park-status">反馈张律师</span><span class="park-status done">多次沟通形成定稿</span></div>
+                  </div>
+                </section>
+
+                <section class="park-case" aria-labelledby="park-case-healthy-food">
+                  <span class="park-index" aria-hidden="true">05</span>
+                  <div class="park-subject"><strong id="park-case-healthy-food">健食</strong><small>项目谈判辅助</small></div>
+                  <div class="park-detail">
+                    <p>在姜老师主导的项目谈判中做好辅助支持，协同推进健食项目相关事项。</p>
+                  </div>
+                </section>
+
+                <section class="park-case" aria-labelledby="park-case-tennis">
+                  <span class="park-index" aria-hidden="true">06</span>
+                  <div class="park-subject"><strong id="park-case-tennis">室内网球场</strong><small>商务条款与场地条件</small></div>
+                  <div class="park-detail">
+                    <ul class="park-points">
+                      <li><strong>商务与合同：</strong>与 Queenie 沟通，了解商务条款及合同拟定要点，并对接张律师推进合同拟写。</li>
+                      <li><strong>场地条件：</strong>开展场地电力扩容分析，梳理场地条件相关事项。</li>
+                    </ul>
+                    <div class="park-status-row" aria-label="室内网球场工作关键词"><span class="park-status">与 Queenie 沟通商务条款</span><span class="park-status">对接张律师拟写合同</span><span class="park-status done">场地电力扩容分析</span></div>
+                  </div>
+                </section>
+
+                <section class="park-case" aria-labelledby="park-case-other">
+                  <span class="park-index" aria-hidden="true">07</span>
+                  <div class="park-subject"><strong id="park-case-other">AB 区其他租户</strong><small>S7-3 · A210-2 · B160 等</small></div>
+                  <div class="park-detail">
+                    <p>服务对象包括但不限于 <strong>S7-3、A210-2、B160</strong> 等 AB 区其他租户，结合具体业务需求提供法律支持。</p>
+                  </div>
+                </section>
+              </div>
+
+              <div class="park-common">
+                <div class="park-common-title"><svg class="icon" aria-hidden="true"><use href="#i-badge-check"></use></svg>基础与协同支撑</div>
+                <div class="park-common-grid">
+                  <div class="park-common-item"><strong>证据收集</strong><p>收集、梳理园区无法实地注册对经营影响的相关证据，为后续处理留存依据。</p></div>
+                  <div class="park-common-item"><strong>标准合同优化</strong><p>梳理商办标准合同问题、收集业务需求，同步张婧律师开展多轮修改，推动标准文本迭代优化。</p></div>
+                  <div class="park-common-item"><strong>日常法律咨询</strong><p>随时回应商办同事日常法律问题，做好法律咨询与风险提示。</p></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card tone-rose span-5">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">外部协同</span><h3 class="card-title">对接汉盛、岳成律所</h3></div>
+                <span class="card-no" aria-hidden="true">05</span>
+              </header>
+              <div class="firm-list">
+                <div class="firm-row">
+                  <div class="firm-head"><strong>汉盛律师事务所</strong><span>案件协同</span></div>
+                  <p>对接 Mike、刘律师跟进汇禾、翠湖案件；核对 2026 年 9—12 月法律服务时长与费用。</p>
+                </div>
+                <div class="firm-row">
+                  <div class="firm-head"><strong>岳成律师事务所</strong><span>咨询与案件支持</span></div>
+                  <p>对接张婧律师处理商办及日常法律咨询，核对服务时长和费用；对接其他代理律师，整理案件材料、上报案件进度。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card tone-green span-5">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">工商与档案</span><h3 class="card-title">工商及档案管理</h3></div>
+                <span class="card-no" aria-hidden="true">06</span>
+              </header>
+              <div class="timeline-list">
+                <div class="timeline-row">
+                  <span class="mini-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>11.05 — 12.31</span>
+                  <p class="timeline-copy">开展公司档案扫描，整理、完善档案清单，提升纸质与电子档案的完整性和可查性。</p>
+                </div>
+                <div class="timeline-row">
+                  <span class="mini-date plain"><svg class="icon" aria-hidden="true"><use href="#i-badge-check"></use></svg>主体事务</span>
+                  <p class="timeline-copy">办理<strong>人力资源研究院法定代表人变更、章程核准</strong>及证照续证等工商事务。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card tone-coral span-7 project-card">
+              <header class="card-head">
+                <span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></span>
+                <div class="card-heading"><span class="card-kicker">重点项目</span><h3 class="card-title">富平 99 项目配合</h3></div>
+                <span class="card-no" aria-hidden="true">07</span>
+              </header>
+              <div class="timeline-list">
+                <div class="timeline-row">
+                  <span class="mini-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>项目协同</span>
+                  <p class="timeline-copy">配合黄总跟进 <span class="project-number">2769 号事项谈判</span>及上下游协议签署，做好沟通衔接与推进支持。</p>
+                </div>
+                <div class="timeline-row">
+                  <span class="mini-date"><svg class="icon" aria-hidden="true"><use href="#i-banknote"></use></svg>自 2026.06 起</span>
+                  <p class="timeline-copy">负责 <span class="project-number">2769、2779</span> 租金、占用费请款工作，持续跟进项目款项请款事项。</p>
+                </div>
+              </div>
+              <div class="tag-row" aria-label="富平99项目关键词"><span class="tag">2769号事项谈判</span><span class="tag">上下游协议签署</span><span class="tag">2769 / 2779 请款</span><span class="tag">租金 · 占用费</span></div>
+            </article>
+          </div>
+
+          <footer class="page-footer">安子玥 · 法务专员 · 2026.06 — 2026.12</footer>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 系统截图放大预览 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-head">
+        <div><small>诉讼管理 · 系统界面预览</small><h2 id="lightbox-title">案件总览</h2></div>
+        <button class="icon-button" type="button" data-close-lightbox aria-label="关闭图片预览"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="lightbox-media"><img id="lightbox-image" src="assets/case-overview.png" alt=""></div>
+      <div class="lightbox-foot">
+        <p id="lightbox-description"></p>
+        <div class="lightbox-nav">
+          <button class="icon-button prev" id="lightbox-prev" type="button" aria-label="查看上一张截图"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          <span class="lightbox-counter" id="lightbox-counter">01 / 04</span>
+          <button class="icon-button next" id="lightbox-next" type="button" aria-label="查看下一张截图"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const routeMeta = {
+        overview: {
+          title: "法务部阶段性工作总结",
+          mobileTitle: "法务部工作总结",
+          period: "2026 年度",
+          documentTitle: "法务看板 · 2026 年度工作总结"
+        },
+        jiang: {
+          title: "姜航 · 法务主管工作看板",
+          mobileTitle: "姜航 · 履职看板",
+          period: "2026.12.01 — 12.31",
+          documentTitle: "姜航 · 法务主管 · 法务看板"
+        },
+        an: {
+          title: "安子玥 · 法务专员工作看板",
+          mobileTitle: "安子玥 · 履职看板",
+          period: "2026.06.01 — 12.31",
+          documentTitle: "安子玥 · 法务专员 · 法务看板"
+        }
+      };
+
+      const views = Array.from(document.querySelectorAll("[data-view]"));
+      const navLinks = Array.from(document.querySelectorAll("[data-route-link]"));
+      const titleNode = document.getElementById("topbar-title");
+      const periodNode = document.getElementById("topbar-period");
+      const backButton = document.getElementById("back-to-overview");
+
+      function routeIdFromHash() {
+        const raw = window.location.hash.replace(/^#\/?/, "").split("?")[0];
+        return Object.prototype.hasOwnProperty.call(routeMeta, raw) ? raw : "overview";
+      }
+
+      function renderRoute() {
+        const current = routeIdFromHash();
+        const meta = routeMeta[current];
+        views.forEach((view) => {
+          view.hidden = view.dataset.view !== current;
+        });
+        navLinks.forEach((link) => {
+          const active = link.dataset.routeLink === current;
+          link.classList.toggle("active", active);
+          if (active) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        titleNode.textContent = window.innerWidth <= 680 ? meta.mobileTitle : meta.title;
+        periodNode.textContent = meta.period;
+        backButton.hidden = current === "overview";
+        document.title = meta.documentTitle;
+        window.scrollTo({ top: 0, behavior: "auto" });
+        closeLightbox(false);
+      }
+
+      backButton.addEventListener("click", () => {
+        window.location.hash = "overview";
+      });
+
+      window.addEventListener("hashchange", renderRoute);
+      window.addEventListener("resize", () => {
+        const current = routeIdFromHash();
+        const meta = routeMeta[current];
+        titleNode.textContent = window.innerWidth <= 680 ? meta.mobileTitle : meta.title;
+      });
+
+      /* Image viewer */
+      const shots = [
+        {
+          src: "assets/case-overview.png",
+          title: "案件总览",
+          description: "集中呈现案件名称、案由、受理法院、案件状态、下次开庭时间、诉讼角色、代理人及诉讼标的，支持在诉讼案件与仲裁案件之间切换。",
+          alt: "法务管理系统诉讼案件总览截图"
+        },
+        {
+          src: "assets/case-progress.png",
+          title: "案件进程",
+          description: "以时间轴清晰留痕案件进展，展示收到应诉通知、开庭、调解谈判、答辩主张及原告诉讼请求变化等关键节点与附件。",
+          alt: "易合坊本诉租赁合同纠纷案件进程时间轴截图"
+        },
+        {
+          src: "assets/case-evidence.png",
+          title: "证据材料",
+          description: "集中管理部门证据文件，清晰展示文件名、来源、存储位置、大小及操作，支持在线预览、下载与上传云端。",
+          alt: "腾跃租赁合同纠纷证据材料清单截图"
+        },
+        {
+          src: "assets/case-preview.png",
+          title: "文书预览",
+          description: "应诉通知书等案件文书可在系统内直接预览，配备页码、缩放、搜索、打印及下载等常用阅读工具。",
+          alt: "法务管理系统在线预览应诉通知书PDF截图"
+        }
+      ];
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxDescription = document.getElementById("lightbox-description");
+      const lightboxCounter = document.getElementById("lightbox-counter");
+      const prevButton = document.getElementById("lightbox-prev");
+      const nextButton = document.getElementById("lightbox-next");
+      const closeButtons = Array.from(document.querySelectorAll("[data-close-lightbox]"));
+      const shotButtons = Array.from(document.querySelectorAll("[data-shot]"));
+      let currentShot = 0;
+      let lastFocused = null;
+
+      function showShot(index) {
+        currentShot = (index + shots.length) % shots.length;
+        const shot = shots[currentShot];
+        lightboxImage.src = shot.src;
+        lightboxImage.alt = shot.alt;
+        lightboxTitle.textContent = shot.title;
+        lightboxDescription.textContent = shot.description;
+        lightboxCounter.textContent = String(currentShot + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0");
+      }
+
+      function openLightbox(index, trigger) {
+        lastFocused = trigger || document.activeElement;
+        showShot(index);
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+        lightbox.querySelector(".icon-button[data-close-lightbox]").focus();
+      }
+
+      function closeLightbox(restoreFocus = true) {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = "";
+        if (restoreFocus && lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+      }
+
+      shotButtons.forEach((button) => {
+        button.addEventListener("click", () => openLightbox(Number(button.dataset.shot), button));
+      });
+
+      closeButtons.forEach((button) => {
+        button.addEventListener("click", () => closeLightbox(true));
+      });
+
+      prevButton.addEventListener("click", () => showShot(currentShot - 1));
+      nextButton.addEventListener("click", () => showShot(currentShot + 1));
+
+      document.addEventListener("keydown", (event) => {
+        if (lightbox.hidden) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeLightbox(true);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          showShot(currentShot - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          showShot(currentShot + 1);
+        } else if (event.key === "Tab") {
+          const focusable = Array.from(lightbox.querySelectorAll("button:not([disabled])"));
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      if (!window.location.hash) {
+        history.replaceState(null, "", "#overview");
+      }
+      renderRoute();
+    })();
+  </script>
+</body>
+</html>
